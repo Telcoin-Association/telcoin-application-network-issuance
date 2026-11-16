@@ -40,7 +40,7 @@ there is one address book rather than two that can drift.
 
 The module already carries real staking history: accounts that staked in several tranches, an account
 that burned sTEL through `requestWithdrawal`, and an account that left entirely. That is what makes it
-worth testing the checkpoint reader against rather than a mock.
+worth testing the sTEL balance reader against rather than a mock.
 
 ## Running the tests
 
@@ -55,8 +55,9 @@ FOUNDRY_PROFILE=cancun forge test --match-path test/TANIssuanceHistorySepoliaFor
 The `cancun` profile exists because the live V3 bytecode was compiled for a post-Cancun target, and
 executing it under the repo default of `shanghai` hits an invalid opcode.
 
-The TypeScript suite reads the live module and checks the V3 stake reader against the chain's own
-`getPastVotes`, plus a brute-force recomputation of the duration-weighted average.
+The TypeScript suite rebuilds each known staker's sTEL balance from the live module's `Transfer` log
+and checks it against `balanceOf` at every block it moved in, plus a brute-force recomputation of the
+duration-weighted average.
 
 ```
 yarn test backend/test/StakerIncentivesCalculatorSepoliaFork.test.ts
@@ -96,7 +97,7 @@ signs and posts to the Safe Transaction Service instead.
 | `verify()` | nothing; prints the wiring every other entrypoint depends on |
 | `setIncreaser()` | `SimplePlugin.setIncreaser(history)`, which is what unblocks settlement |
 | `backfillChunk(string)` | one `backfillCumulativeRewards` chunk, keyed at the block in the builder's manifest |
-| `sealBackfill()` | `sealBackfill()`, one way |
+| `sealBackfill()` | `sealBackfill()`, one way. The history has no predecessor here, so this is the Safe's first action: every crediting settlement reverts until it lands |
 | `settleChunk(string,uint256)` | a TEL transfer plus `increaseClaimableByBatch`, batched |
 | `settleGap(uint256)` | an empty batch, to advance `lastSettlementBlock` across a period that pays nobody |
 

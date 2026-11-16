@@ -57,8 +57,7 @@ uses Cancun opcodes.
      --sig "backfillChunk(string)" safe_param_backfill_chunk_0.json --rpc-url $POLYGON_RPC_URL --ffi -vvvv
    ```
    The key block comes from the manifest, and each chunk must match the manifest's account count and
-   total. Chunks are order independent and safe to repeat. **Send nothing else to the history until
-   every chunk has landed:** a settlement that credits any non-zero amount seals the backfill.
+   total. Chunks are order independent and safe to repeat.
 
 7. **Verify, then seal.**
    ```
@@ -69,17 +68,97 @@ uses Cancun opcodes.
    is corrected by resubmitting its chunk with the right value. Once verification passes, propose
    `sealBackfill()`. A sealed seed is final.
 
-8. **Run and settle the first V3 period**, starting at the backfill block plus one. Fund the TAN Safe
-   with TelcoinV3 first; `settleChunk` transfers each chunk's total to the history in the same Safe
-   transaction as the settlement.
+   The history enforces this ordering itself. Any settlement that credits a non-zero amount reverts
+   with `BackfillNotSealed()` until `sealBackfill()` has executed, and nothing else seals the
+   backfill. A payout queued at a Safe nonce among the backfill chunks fails on its own and leaves the
+   backfill open, so the remaining chunks still land. `TANIssuanceSafeOps.s.sol` also refuses to
+   propose a `settleChunk` while the history is unsealed, which catches the mistake when it is proposed
+   rather than when it executes, and a period run refuses to start against an unsealed history on any
+   chain. A chain with no predecessor, such as the Sepolia rehearsal, proposes `sealBackfill()` as the
+   Safe's first action after deploy. Empty and all-zero settlements credit nobody and write no
+   checkpoint, so `settleGap` works before and after the seal.
 
-## Fee token versus reward token
+8. **Value the non-TEL fees of each catch-up period** and commit the files, as described under
+   [Fees paid in other tokens](#fees-paid-in-other-tokens). Periods 51 to 57 need one; a period run
+   refuses to start while any fee-paying swap in its range is neither TEL nor valued.
 
-Fee volume is detected as transfers of `config.feeToken` into AmirX, and rewards settle in
-`config.telToken`. The deployed AmirX contracts hardcode legacy TEL, so on Polygon the fee token stays
-legacy TEL until AmirX is upgraded, while rewards are TelcoinV3 from the cutover onward. The calculator
-scales every fee into reward-token units, so the rebate cap compares like with like. When AmirX moves
-to TelcoinV3, only `config.feeToken` changes.
+9. **Run and settle the first V3 period**, starting at the backfill block plus one, then each later
+   period in order. Fund the TAN Safe with TelcoinV3 first; `settleChunk` transfers each chunk's total
+   to the history in the same Safe transaction as the settlement.
+
+## Fee tokens versus reward token
+
+Rewards settle in `config.telToken`, TelcoinV3. Fee volume is every transfer of a `config.feeTokens`
+entry into AmirX inside an executor's `defiSwap`, and on Polygon that list holds both legacy TEL and
+TelcoinV3, each read through its own `TokenTransferHistory`.
+
+Both are needed because the token a fee arrives in is not the token AmirX hardcodes. AmirX's `TELCOIN`
+constant fixes what it sweeps, buys back into and pays referrals in, but a wallet sends whatever TEL it
+holds. From 24 Sep (block 94,386,411) wallets paid fees in TelcoinV3 while AmirX still hardcoded legacy
+TEL, and the last legacy TEL fee arrived on 21 Oct. From block 97,090,560 (10 Nov) AmirX runs
+`TelcoinSwapX`, which hardcodes TelcoinV3 and rejects legacy TEL as a fee token. The calculator scales
+every fee into reward-token units, so the rebate cap compares like with like whichever token it came
+in.
+
+## Fees paid in other tokens
+
+A fee counts by the TEL it delivers. From block 94,383,531 to block 97,090,566 the app sent swaps
+with no fee token for AmirX to buy back, so a fee paid in USDC, POL, USDT0 or any other token stayed
+in that token and delivered no TEL: 1,101 of the 1,897 fee-paying swaps in periods 51 to 57. We
+count them at what the buyback would have bought:
+
+```
+yarn ts-node backend/valueNonTelFees.ts polygon=<startBlock>:<endBlock> --period=<n>
+```
+
+This lists every executor `defiSwap` in the range and every token that arrived in AmirX during it,
+whatever the token, and values each swap that delivered no TEL at the block before it executed:
+
+- **USDC** converts to TEL through the two Uniswap V4 pools the `TelcoinSwapX` buyback routes
+  through: the fee-free eUSD/USDC pool and the 0.3% eUSD/TEL pool, the deepest TelcoinV3 market, at
+  spot. The value is what a buyback would have bought before slippage and pool fee.
+- **Any other token** converts to USDC first, through its Chainlink USD feed over the USDC feed. A
+  token with no feed (GMT, ADS, NAKA, NEXO, WOO, DIMO) is priced from its deepest Uniswap V3,
+  QuickSwap or SushiSwap pool against WPOL, USDC, USDC.e, WETH or USDT0, where depth is the USD value
+  of the quote token the pool trades against: a V2 pair's synced reserve, a V3 pool's balance. A
+  single-block spot price is only as good as the pool behind it, so a token whose deepest pool holds
+  less than $500 of its quote token stops the script, and that fee is valued by hand. In periods 51 to
+  57 these tokens carried eight fees worth about $5.65 in total, each from a pool holding at least
+  $738.
+
+The result is `rewards/non_tel_fee_valuations_period_<n>.json`, committed with the period. Each entry
+names the swap, the deposit, the TEL value and every price read it used, so any one of them can be
+re-derived from an archive node. The period run serves those values to the calculator as TEL fees on
+the same transactions, so each still passes the executor and `defiSwap` checks and is attributed to
+its wallet and referrer from the calldata.
+
+Before the calculator runs, the period run repeats the same census and refuses to continue if any
+fee-paying swap is neither counted in TEL nor valued, if a valuation names a swap that also delivered
+TEL, or if a valuation's deposits differ from the chain. A buyback swap delivers TEL and is counted
+through the fee-token histories, so only the swaps AmirX left unconverted are ever valued.
+
+The eUSD/TEL pool opened at block 94,330,869 and first traded at block 94,384,026, so the first
+valued fee, at block 94,383,531, is priced at the pool's opening price of 583.4 TEL per USDC. TEL V2
+buybacks in the same hours realised between 585 and 609.
+
+## Stake
+
+An account's stake is the sum of what it holds in every staking module listed for the chain, scaled
+into reward-token units, averaged over the period by the blocks each amount was held for. On Polygon
+that is sTEL and the V2 `StakingModule`, so a staker who has not migrated stays eligible on their V2
+stake, and one who migrates partway through a period averages exactly as if the stake had never
+moved. About 713M TEL was still staked in V2 at the end of October. If we later stop counting V2
+stake, it should be from an announced block, by removing the V2 entry from
+`backend/data/stakingModules.ts` for periods after it.
+
+sTEL stake is the account's sTEL balance, rebuilt from the token's `Transfer` log since its deployment
+at block 93,048,895, rather than its voting power. An account that delegates its votes keeps its own
+stake and the delegatee gains none. V2 stake is `stakedByAt` at the period's first block, moved by
+each `StakeChanged` event after it. Events are applied in `(blockNumber, logIndex)` order, so a stake
+and an unstake in one block resolve to the stake the block closes with.
+
+Every module on a chain is read in a single pass over that chain's swaps. A pass per module would
+admit every eligible swap once per module and count its fee that many times.
 
 ## Contract invariants
 
@@ -89,7 +168,7 @@ to TelcoinV3, only `config.feeToken` changes.
 | Checkpoint keys never exceed `lastSettlementBlock`, and it never decreases | `InvalidBlock` on settlement and on the first backfill |
 | Every seed shares one key, `backfillBlock` | `BackfillBlockMismatch` |
 | A crediting settlement ends after `backfillBlock` | `InvalidBlock` |
-| Unsealed implies every checkpoint is a seed | Zero rows write nothing; any non-zero credit seals |
+| Unsealed implies every checkpoint is a seed | Zero rows write nothing; a non-zero credit reverts with `BackfillNotSealed` until `sealBackfill()` |
 | `backfillSealed` is one-way | No path clears it |
 | A crediting chunk is applied at most once | `settledChunks` and `ChunkAlreadySettled` |
 | Exactly the chunk total leaves the contract, and no allowance remains | Approve, pull, reset to zero |

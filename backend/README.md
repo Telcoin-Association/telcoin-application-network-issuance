@@ -22,6 +22,14 @@ The `ExecutorRegistry` class is responsible for tracking each developer's execut
 
 The `TokenTransferHistory` class monitors all token transfers within a specified `[startBlock:endBlock]` range. It employs Viem event parsing to fetch transfers, abstracting them into an intuitive data type that includes transaction hashes for cross-referencing with other on-chain data if needed.
 
+### **AmirXFeeCensus**
+
+`fetchExecutorFeeSwaps` lists every executor `defiSwap` into AmirX over a block range with every token that arrived in AmirX during it, ERC20 or native POL, whatever the token. The period run uses it to check that every fee-paying swap is counted exactly once, and `valueNonTelFees.ts` uses it to find the fees AmirX left unconverted.
+
+### **NonTelFeeHistory**
+
+`NonTelFeeHistory` serves a period's committed `rewards/non_tel_fee_valuations_period_<n>.json` to the `StakerIncentivesCalculator` as TEL fee transfers on the original swap transactions, alongside one `TokenTransferHistory` per TEL fee token. `assertFeeCoverage` in the same module is the check above. The valuations themselves are produced by `TelValuer` in `backend/valuation/`.
+
 ### **SimplePlugin**
 
 The `SimplePlugin` class retrieves `claimableIncreased` events from a `SimplePlugin` smart contract, a modular extension to the Telcoin `StakingModule` that provides opinionated implementations of staking schemas. These events are utilized by the `DeveloperIncentivesCalculator`.
