@@ -1,0 +1,2149 @@
+{
+  "period": 56,
+  "chain": 137,
+  "startBlock": "96293663",
+  "endBlock": "96696862",
+  "rewardToken": {
+    "address": "0x7E13B43065380aCdeC1c2d138c579cbBbafA0731",
+    "decimals": 18
+  },
+  "method": "Each fee is valued at the block before its swap as the TEL a buyback would have bought at spot, before slippage and pool fees. USDC is converted through the Uniswap V4 USDC/eUSD and eUSD/TEL pools that the TelcoinSwapX buyback routes through. Other tokens are first converted to USDC through Chainlink USD feeds, or, for a token with no feed, through its deepest Uniswap V3 or V2-style pool against a quote token that has one. Every price read is listed in the valuation's sources. Amounts are base units; telValue is in the reward token.",
+  "totals": {
+    "swaps": 102,
+    "deposits": 102,
+    "usdcValue": "243839462",
+    "telValue": "175120499130949669549209",
+    "byToken": {
+      "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
+        "symbol": "USDC",
+        "deposits": 82,
+        "amount": "197440291",
+        "telValue": "142415965296424579395885"
+      },
+      "0x0000000000000000000000000000000000001010": {
+        "symbol": "POL",
+        "deposits": 11,
+        "amount": "35652197218350678683",
+        "telValue": "2243953700945517796733"
+      },
+      "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39": {
+        "symbol": "LINK",
+        "deposits": 1,
+        "amount": "17612484627720052",
+        "telValue": "138046186884348472683"
+      },
+      "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec": {
+        "symbol": "SHIB",
+        "deposits": 4,
+        "amount": "401344525394016114892941",
+        "telValue": "1285736972096206587948"
+      },
+      "0xc2132D05D31c914a87C6611C10748AEb04B58e8F": {
+        "symbol": "USDT0",
+        "deposits": 1,
+        "amount": "37316150",
+        "telValue": "26345021149450961921074"
+      },
+      "0xA1c57f48F0Deb89f569dFbE6E2B7f46D33606fD4": {
+        "symbol": "MANA",
+        "deposits": 1,
+        "amount": "340044183968114171",
+        "telValue": "17496911181637067839"
+      },
+      "0x311434160D7537be358930def317AfB606C0D737": {
+        "symbol": "NAKA",
+        "deposits": 1,
+        "amount": "32210683650000000000",
+        "telValue": "1714373845043679813074"
+      },
+      "0xE261D618a959aFfFd53168Cd07D12E37B26761db": {
+        "symbol": "DIMO",
+        "deposits": 1,
+        "amount": "73590000000000000000",
+        "telValue": "959905068922738493973"
+      }
+    }
+  },
+  "valuations": [
+    {
+      "txHash": "0x42a08e0755a210d5dba780c7d26f3901ae08de30bcdd99d1b99d788f2051852a",
+      "blockNumber": "96296983",
+      "pricedAtBlock": "96296982",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd3C0B337ba24049b1EC2800d8A5eCa7Da411942B",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "800000",
+      "usdcValue": "800000",
+      "telValue": "525446832630421822711",
+      "telPerWholeUsdc": "656.808540",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229843544730739307728511326",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2030524313345015337001672619481772791"
+      ]
+    },
+    {
+      "txHash": "0x8b7835d101ae8e4c9c93daf642d42d98d942704066ad5984aab388f832769647",
+      "blockNumber": "96324469",
+      "pricedAtBlock": "96324468",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x98777901068d626E5c074C5D92d23d8968742574",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "9619197212500000000",
+      "usdcValue": "876701",
+      "telValue": "595557830607311770674",
+      "telPerWholeUsdc": "679.316847",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9111600 decimals=8 updatedAt=1793192059",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99972815 decimals=8 updatedAt=1793192074",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228422671748725943667279833",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2064986432739361248821276249395026348"
+      ]
+    },
+    {
+      "txHash": "0x67a1ae08957c755e9af9eb15feae741d8528c2e662b78457d1790616ff5e32f6",
+      "blockNumber": "96325136",
+      "pricedAtBlock": "96325135",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5eDD2aCb436146b7a8ed9af42677Bd354bFCbc30",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1293805",
+      "usdcValue": "1293805",
+      "telValue": "874366442048594030579",
+      "telPerWholeUsdc": "675.810065",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228193090463764333979587613",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2059643612490049540063205247507880488"
+      ]
+    },
+    {
+      "txHash": "0x32773a4bd1af9f9f5a8798e0056c689103b31f9fd3b721b2c41ce3bde96f1eac",
+      "blockNumber": "96327672",
+      "pricedAtBlock": "96327671",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xe76229B4b36FAb1c22A121cF0737D62Ac06390BD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "125000",
+      "usdcValue": "125000",
+      "telValue": "84218793457164189973",
+      "telPerWholeUsdc": "673.750347",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228264325467072535303287477",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2056504399671565245778533172073571779"
+      ]
+    },
+    {
+      "txHash": "0x5a1b62340361ad7badae550a116661c74d4a275d3ed243ca346441eda78186c7",
+      "blockNumber": "96333818",
+      "pricedAtBlock": "96333817",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xe76229B4b36FAb1c22A121cF0737D62Ac06390BD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "546703982800678683",
+      "usdcValue": "49817",
+      "telValue": "33901621776711025922",
+      "telPerWholeUsdc": "680.517073",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9109800 decimals=8 updatedAt=1793206067",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99972288 decimals=8 updatedAt=1793206096",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228162514263060157051176647",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2066803063680004518952164464458223763"
+      ]
+    },
+    {
+      "txHash": "0xf178924e1dfcae2d4a8b972c21791686ef3266d5313a2c37a5d9a9cbd1c8a0c4",
+      "blockNumber": "96337416",
+      "pricedAtBlock": "96337415",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x98777901068d626E5c074C5D92d23d8968742574",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "4290715995850000000",
+      "usdcValue": "391448",
+      "telValue": "263989638793362211807",
+      "telPerWholeUsdc": "674.391933",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9120814 decimals=8 updatedAt=1793211497",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99974411 decimals=8 updatedAt=1793211470",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228295442218951956279561231",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2057484139431845375500419149806379828"
+      ]
+    },
+    {
+      "txHash": "0x13e6d4e4277170a51f1563dd625e718a835b316d4ec4bf722c46739c1a3ba270",
+      "blockNumber": "96337894",
+      "pricedAtBlock": "96337893",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x2d2aB71BFef5dC82Ed067C53D756f14F6b33686e",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "750000",
+      "usdcValue": "750000",
+      "telValue": "505411106292209696773",
+      "telPerWholeUsdc": "673.881475",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228299887163610611505781312",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2056705434747290612878987205537155595"
+      ]
+    },
+    {
+      "txHash": "0x3a4ad27fc845ec50d8e5f075c03421200a214703f8351bce058665daac912425",
+      "blockNumber": "96355341",
+      "pricedAtBlock": "96355340",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd3C0B337ba24049b1EC2800d8A5eCa7Da411942B",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "345989653235959683363",
+      "telPerWholeUsdc": "691.979306",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228231017304577447429028242",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2084138195217694276479647866125630555"
+      ]
+    },
+    {
+      "txHash": "0xa507a5377930101becc04947c8294c5dc8008af727ddd835a967982d9987dfe9",
+      "blockNumber": "96357600",
+      "pricedAtBlock": "96357599",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5099ccbB5FC14BF6ea516EE6CC3e6B209a7aA8C6",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39",
+      "symbol": "LINK",
+      "decimals": 18,
+      "amount": "17612484627720052",
+      "usdcValue": "199085",
+      "telValue": "138046186884348472683",
+      "telPerWholeUsdc": "693.402305",
+      "sources": [
+        "chainlink 0xd9FFdb71EbE7496cC440152d43986Aae0AB76665 answer=1130031318 decimals=8 updatedAt=1793241775",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99970525 decimals=8 updatedAt=1793241746",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228303845804995986550863354",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2086281941829394524763247817509420759"
+      ]
+    },
+    {
+      "txHash": "0x10eee4923c1392ebcb96202570e4c49f3e5992709d4844b6b379246e28801334",
+      "blockNumber": "96357788",
+      "pricedAtBlock": "96357787",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xAE5f1F4363341dbb93a7CB4Cc48680A2600f70e0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "350000",
+      "usdcValue": "350000",
+      "telValue": "242690806755237842765",
+      "telPerWholeUsdc": "693.402305",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228303845804995986550863354",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2086281941829394524763247817509420759"
+      ]
+    },
+    {
+      "txHash": "0x81a09d1bd6145ba4e3c14f3572524b317d3a1718741bb1c326e92a744b2d61ae",
+      "blockNumber": "96362228",
+      "pricedAtBlock": "96362227",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5B08aA790Fa26DE9B5A1F684590B0094C034c966",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "348423157778306061507",
+      "telPerWholeUsdc": "696.846315",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228187905658605791501992946",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2091453566395623026909500950006299650"
+      ]
+    },
+    {
+      "txHash": "0x71903a187e399418a1ffeb95088a742120cfb08156e7670c160bddbc2724b218",
+      "blockNumber": "96370001",
+      "pricedAtBlock": "96370000",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x671C61A8c39aee245Bcc698e2AEf3A26BB5c9a0b",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5479896",
+      "usdcValue": "5479896",
+      "telValue": "3887295414102848574260",
+      "telPerWholeUsdc": "709.373939",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228162514237354459210178138",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2110168805399353645240007469098401629"
+      ]
+    },
+    {
+      "txHash": "0xc9aa743f151d86048bbeaa9e4924a1bf41aa7e186196924468f4741599be76c1",
+      "blockNumber": "96374320",
+      "pricedAtBlock": "96374319",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x02Aa867FFe8B31178f44aB97CcdDbA0fC598d536",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50000",
+      "usdcValue": "50000",
+      "telValue": "35119647205606987543",
+      "telPerWholeUsdc": "702.392944",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228190055130949784173796312",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2099760708669021137098233083462111509"
+      ]
+    },
+    {
+      "txHash": "0x639428d3112abc65b4775e9223d8220f00258d3c5974ccfb76a9937d30a8a10f",
+      "blockNumber": "96380535",
+      "pricedAtBlock": "96380534",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5eDD2aCb436146b7a8ed9af42677Bd354bFCbc30",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "75000",
+      "usdcValue": "75000",
+      "telValue": "52633819876028942474",
+      "telPerWholeUsdc": "701.784265",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230958169057298671471661561",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2098924037717632759594760022458663992"
+      ]
+    },
+    {
+      "txHash": "0xab76ecbd57735aad58a0e420e18bb88051400aed2b19bfa147a389f5d31e8f61",
+      "blockNumber": "96384129",
+      "pricedAtBlock": "96384128",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xB51e05e0F9b9a22D714fC181aBA3a43d79d728bB",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "140000",
+      "usdcValue": "140000",
+      "telValue": "95757542775950751114",
+      "telPerWholeUsdc": "683.982448",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230971295543807944605113039",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2072132196244461319639461187254823440"
+      ]
+    },
+    {
+      "txHash": "0xabe1ae734109e553216944075c3dbc7eac8fbc97b813bdb90b415b8b22dc1bcf",
+      "blockNumber": "96384790",
+      "pricedAtBlock": "96384789",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x3d5F0A62033206273527Ef33569213E904eC4DdF",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "18297",
+      "usdcValue": "18297",
+      "telValue": "12514828605837501996",
+      "telPerWholeUsdc": "683.982543",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230965763958584360869990686",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2072132196244461319639461187254823440"
+      ]
+    },
+    {
+      "txHash": "0xbe644fba6b6bce79719ece50ced8d03e7578cd5bd3eeeb5d150390214b769e4c",
+      "blockNumber": "96388070",
+      "pricedAtBlock": "96388069",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1245Ac911258190241e9a41d4fc4aa0419a07Bc3",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "341291158056060286979",
+      "telPerWholeUsdc": "682.582316",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230951338787252386779528677",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2070009730447074110506006624603320648"
+      ]
+    },
+    {
+      "txHash": "0x40ee23dcbbf7e2432c15fcdd9d80ea5126ca3a4a8b280a6551d9fd379ebe5da6",
+      "blockNumber": "96389050",
+      "pricedAtBlock": "96389049",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xc4b609ACc2c80e39A71fc7B52Fb3271653559fF6",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1000000",
+      "usdcValue": "1000000",
+      "telValue": "671498226508497520048",
+      "telPerWholeUsdc": "671.498226",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231048423567084078229682692",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0x4777088ed8faa6d67ad775bda47745f04bebb9442bbb8b5806cd25afd8d9351c",
+      "blockNumber": "96389705",
+      "pricedAtBlock": "96389704",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xE839934415367F40Ad3C6b2b661463A8A90A94D5",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50050",
+      "usdcValue": "50050",
+      "telValue": "33608508021382038138",
+      "telPerWholeUsdc": "671.498661",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231022745255350295587157566",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0xa41d64136f9c15821671d5d767cdbf7a6f421f3e322dc060823999401e4c752e",
+      "blockNumber": "96395609",
+      "pricedAtBlock": "96395608",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1F91D062e0f8B461D863eBCe7a1839A8524A7B36",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5250000",
+      "usdcValue": "5250000",
+      "telValue": "3576383401047569538026",
+      "telPerWholeUsdc": "681.215885",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231136792428830858323978421",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2067941604125991897533157532101093717"
+      ]
+    },
+    {
+      "txHash": "0xa4b5b3b0f2131ec0680174ee24c69171f91d0ba69b2f267afee163266ff59368",
+      "blockNumber": "96395870",
+      "pricedAtBlock": "96395869",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7Ed1A40f4DD91De686eBD008F7f65f1F4B659e6D",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "475000",
+      "usdcValue": "475000",
+      "telValue": "323577544934255916229",
+      "telPerWholeUsdc": "681.215884",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231136899531724465225379199",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2067941604125991897533157532101093717"
+      ]
+    },
+    {
+      "txHash": "0x4f505c4374162ad4a72a55d89466645621c48735078d1fe867a83e8f341d41fe",
+      "blockNumber": "96398034",
+      "pricedAtBlock": "96398033",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x54A33a63C63e9F74e5D199c2A46BACC9FdCa95E0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "5360979375600000000",
+      "usdcValue": "493666",
+      "telValue": "336431383710616206871",
+      "telPerWholeUsdc": "681.495518",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9206500 decimals=8 updatedAt=1793302459",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99978173 decimals=8 updatedAt=1793302441",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231116295109522918959937448",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2068365460089291545220807089878574584"
+      ]
+    },
+    {
+      "txHash": "0xc07c0c94055be13d093e5e44f75e64e20d5d15512bfc4804b023cd4f659d185a",
+      "blockNumber": "96398620",
+      "pricedAtBlock": "96398619",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x98777901068d626E5c074C5D92d23d8968742574",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "2075000000000000000",
+      "usdcValue": "190803",
+      "telValue": "130216683581854924077",
+      "telPerWholeUsdc": "682.464536",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9193200 decimals=8 updatedAt=1793303350",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99976578 decimals=8 updatedAt=1793303334",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231107956926951293696221350",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2069835223767890223161969100156908625"
+      ]
+    },
+    {
+      "txHash": "0xc571f4bb7ef258c3828caef4207dc5881a4f16455de6984112527cad675eadcb",
+      "blockNumber": "96399299",
+      "pricedAtBlock": "96399298",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x02Aa867FFe8B31178f44aB97CcdDbA0fC598d536",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50000",
+      "usdcValue": "50000",
+      "telValue": "34255979349785725910",
+      "telPerWholeUsdc": "685.119586",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231076951623040861368997203",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2073856733258601264723816923281127919"
+      ]
+    },
+    {
+      "txHash": "0x6795637eb12ef8c19c07019c2e89d08c97d9589bd2381fac347d2586e17ab805",
+      "blockNumber": "96409119",
+      "pricedAtBlock": "96409118",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd27F42280C7B8FAb406C775De34E561B83827Ec2",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50000",
+      "usdcValue": "50000",
+      "telValue": "35606614191583207466",
+      "telPerWholeUsdc": "712.132283",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231034224299271992956492799",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2114344070782329625723633956705962913"
+      ]
+    },
+    {
+      "txHash": "0xcc676b1f8818b7f6afe6e9a99e23cfafdd4f9388b20150e48b5564eb780f031c",
+      "blockNumber": "96409401",
+      "pricedAtBlock": "96409400",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xAE5f1F4363341dbb93a7CB4Cc48680A2600f70e0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "225000",
+      "usdcValue": "225000",
+      "telValue": "160788367053452236982",
+      "telPerWholeUsdc": "714.614964",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231023795133724800393772130",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2118026165720245034891493181195879297"
+      ]
+    },
+    {
+      "txHash": "0xe14c59bed7fa22525a862ea3a33ee6640f1d4065538502759166de359b8d622e",
+      "blockNumber": "96409523",
+      "pricedAtBlock": "96409522",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5099ccbB5FC14BF6ea516EE6CC3e6B209a7aA8C6",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "573427375500000000",
+      "usdcValue": "49100",
+      "telValue": "34968693948592102762",
+      "telPerWholeUsdc": "712.189832",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=8559000 decimals=8 updatedAt=1793319684",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99958057 decimals=8 updatedAt=1793319711",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231034035502242029634600274",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2114429495342846629064200544557750348"
+      ]
+    },
+    {
+      "txHash": "0xb82915707f2aef070f3eb64a972948f17d6ab171a25a5b33f2dbb4d20a3f5a9f",
+      "blockNumber": "96411266",
+      "pricedAtBlock": "96411265",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xF1B09d5803526A29c94a5b2ead1aD42F177bDDfd",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5250000",
+      "usdcValue": "5250000",
+      "telValue": "3753960804235251852208",
+      "telPerWholeUsdc": "715.040153",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231040411022922354025984539",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2118656618155337941243983039906177084"
+      ]
+    },
+    {
+      "txHash": "0x8f819d980b695d5c3ed04d31e4d5d70f827a50796bc8ba815a2ebb7be99bed5f",
+      "blockNumber": "96412344",
+      "pricedAtBlock": "96412343",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xF1B09d5803526A29c94a5b2ead1aD42F177bDDfd",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5000000",
+      "usdcValue": "5000000",
+      "telValue": "3595167015649309499416",
+      "telPerWholeUsdc": "719.033403",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231023781149426521024062965",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2124563914791532299705857292978426209"
+      ]
+    },
+    {
+      "txHash": "0x667318a539a9499b74a87746cb52ee64428f8b587ffa5358c31bd1144a90ae2d",
+      "blockNumber": "96414885",
+      "pricedAtBlock": "96414884",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xdC2F100fCabBa1660d8714E2F15664488Ab4F25D",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "62500",
+      "usdcValue": "62500",
+      "telValue": "44739258454972933381",
+      "telPerWholeUsdc": "715.828135",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230999404268284640341402578",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2119822590994718399695423009806370218"
+      ]
+    },
+    {
+      "txHash": "0x4b5c660cf095601a724889af10e71cca39c088471db3d29383c50c224b545f2d",
+      "blockNumber": "96415070",
+      "pricedAtBlock": "96415069",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x436aCB00107faBb69b486e2C7F4654bB37b02c41",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1825000",
+      "usdcValue": "1825000",
+      "telValue": "1306386346885209654732",
+      "telPerWholeUsdc": "715.828135",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230999404268284640341402578",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2119822590994718399695423009806370218"
+      ]
+    },
+    {
+      "txHash": "0x9917858d6ac3109ce5461514833e11aed4f9f5303e1c0a081cc7a90de32bd649",
+      "blockNumber": "96415821",
+      "pricedAtBlock": "96415820",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd3C0B337ba24049b1EC2800d8A5eCa7Da411942B",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "540000",
+      "usdcValue": "540000",
+      "telValue": "385930002934304151774",
+      "telPerWholeUsdc": "714.685190",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230997004459172821091129498",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2118129517241813247028468417490841588"
+      ]
+    },
+    {
+      "txHash": "0x9a13727b85028f88d80e1205c240527be0855c001edefb1222859e26d9c0aa1f",
+      "blockNumber": "96415948",
+      "pricedAtBlock": "96415947",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x20944C8A17cfa6cb96556116037e3aEeB506a0b0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "6890000",
+      "usdcValue": "6890000",
+      "telValue": "4924180963365473343931",
+      "telPerWholeUsdc": "714.685190",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230997004459172821091129498",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2118129517241813247028468417490841588"
+      ]
+    },
+    {
+      "txHash": "0x18ce65c218fc7f9c262f08f565a85156c829edb0b818585f2a93bbadd28d8719",
+      "blockNumber": "96417625",
+      "pricedAtBlock": "96417624",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xE1f71e381E59d5e94bf5cbd574ce30eDa01Ca894",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "750000",
+      "usdcValue": "750000",
+      "telValue": "535886438690786274183",
+      "telPerWholeUsdc": "714.515251",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230993548707202548502114783",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2117877583719534929712498034607186828"
+      ]
+    },
+    {
+      "txHash": "0xed2bc256a7863140a06f20c0a78fef0fc120b27115a300d6b19c2aa7a82a7407",
+      "blockNumber": "96434153",
+      "pricedAtBlock": "96434152",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x90b3420c68e9788dCE8afDD8cd0005365B251aC0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec",
+      "symbol": "SHIB",
+      "decimals": 18,
+      "amount": "2547568710359408033826",
+      "usdcValue": "12027",
+      "telValue": "8449532619053711599",
+      "telPerWholeUsdc": "702.530027",
+      "sources": [
+        "chainlink 0x3710abeb1A0Fc7C2EC59C26c8DAA7a448ff6125A answer=472 decimals=8 updatedAt=1793356405",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99977002 decimals=8 updatedAt=1793356675",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79232043649487471834461226101",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2100067740396253083661653581416828929"
+      ]
+    },
+    {
+      "txHash": "0xdec9269aaf5c85c0d50697f7f1461681297ba13f747e45f1fa95fb5d134481ea",
+      "blockNumber": "96435662",
+      "pricedAtBlock": "96435661",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xBC3f8985F75c8628C3a6687EB91e21f50C961a5D",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "5272612764500000000",
+      "usdcValue": "484896",
+      "telValue": "341581307577482438779",
+      "telPerWholeUsdc": "704.442335",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9194297 decimals=8 updatedAt=1793358936",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99976000 decimals=8 updatedAt=1793358922",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79232017114993247944283429713",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2102923317902564882948788017372355092"
+      ]
+    },
+    {
+      "txHash": "0x926e087652b2a8d139a1dac91660b779d34fbc05ac12edc151aa4dd2dfda58c3",
+      "blockNumber": "96440547",
+      "pricedAtBlock": "96440546",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x27dF802924227b28Ad0Bec076Bd7f1D223441bF5",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1000000",
+      "usdcValue": "1000000",
+      "telValue": "707158660189741881311",
+      "telPerWholeUsdc": "707.158660",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79232010460505606499534302171",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2106973668652667855647595616722373758"
+      ]
+    },
+    {
+      "txHash": "0x100b76ccf111abd0c970d40cffe955ee7c5cf72f85a24ea77548ae745dd52239",
+      "blockNumber": "96442430",
+      "pricedAtBlock": "96442429",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x8c15ba71Ff91FAA366bD2Aa1666A2Ecdbc772a5a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2500000",
+      "usdcValue": "2500000",
+      "telValue": "1767771675164784209044",
+      "telPerWholeUsdc": "707.108670",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231917530559856329856040169",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2106896723597957165430013085047828423"
+      ]
+    },
+    {
+      "txHash": "0x85703e6e962b5683e4df75524257369de5256aad730960bf17707b8f3c1451f1",
+      "blockNumber": "96443441",
+      "pricedAtBlock": "96443440",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xB51e05e0F9b9a22D714fC181aBA3a43d79d728bB",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "symbol": "USDT0",
+      "decimals": 6,
+      "amount": "37316150",
+      "usdcValue": "37257409",
+      "telValue": "26345021149450961921074",
+      "telPerWholeUsdc": "707.108236",
+      "sources": [
+        "chainlink 0x0A6513e40db6EB1b165753AD52E80663aeA50545 answer=99825507 decimals=8 updatedAt=1793370604",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99982893 decimals=8 updatedAt=1793370607",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231941848062353815310832421",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2106896723597957165430013085047828423"
+      ]
+    },
+    {
+      "txHash": "0xac5edc141843d379e91e7a774414874828e2db42ab3acf4cf4f3296674ab3cfa",
+      "blockNumber": "96445881",
+      "pricedAtBlock": "96445880",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x150077e70096dADe0fd0Ff18cA28189A6bdb00Af",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50050",
+      "usdcValue": "50050",
+      "telValue": "34161745348615786018",
+      "telPerWholeUsdc": "682.552354",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231979898295436026937393066",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2069991170942098673077835483905556454"
+      ]
+    },
+    {
+      "txHash": "0x9fc71e7354817b79146ca59729e4d4394303286449c4602bf42d12928d81e7cb",
+      "blockNumber": "96446212",
+      "pricedAtBlock": "96446211",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xE839934415367F40Ad3C6b2b661463A8A90A94D5",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50050",
+      "usdcValue": "50050",
+      "telValue": "34198419917112824098",
+      "telPerWholeUsdc": "683.285113",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231966851964026852001873028",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2071101658241760497088794034915654041"
+      ]
+    },
+    {
+      "txHash": "0xb046b3a8344c1010b00ebce2b3c60557ad9c0bdb147a068f8bb6c849c79c499d",
+      "blockNumber": "96449001",
+      "pricedAtBlock": "96449000",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xEaE6AaAeb40B9930e5Cb7548aA361Fd9E4CbAa24",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "2874364830700000000",
+      "usdcValue": "267108",
+      "telValue": "182600826950128105759",
+      "telPerWholeUsdc": "683.619450",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=9291000 decimals=8 updatedAt=1793378935",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99980665 decimals=8 updatedAt=1793378934",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230943929450397203389149642",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2071581553973398921789157039480057055"
+      ]
+    },
+    {
+      "txHash": "0x5555216edfe0df3b9e424b28bedb9b835151e47582bec58f66dbd75a8193fb8a",
+      "blockNumber": "96455410",
+      "pricedAtBlock": "96455409",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x51736C7E9588A135E2b3BaC0338F3c4a0253b6e9",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "350000",
+      "usdcValue": "350000",
+      "telValue": "245718358889787232029",
+      "telPerWholeUsdc": "702.052453",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230689516548584425516834070",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2099317936170015782759642956347733006"
+      ]
+    },
+    {
+      "txHash": "0x2dbb31e0ed3f5615839ccaf2442a9b7e17d2eda1a721ed259a2c423c8160dd31",
+      "blockNumber": "96456854",
+      "pricedAtBlock": "96456853",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x6b993E13Ed79e7D4A1fea62A5d5b47A272FDD5b7",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0xA1c57f48F0Deb89f569dFbE6E2B7f46D33606fD4",
+      "symbol": "MANA",
+      "decimals": 18,
+      "amount": "340044183968114171",
+      "usdcValue": "24845",
+      "telValue": "17496911181637067839",
+      "telPerWholeUsdc": "704.215477",
+      "sources": [
+        "chainlink 0xA1CbF3Fe43BC3501e3Fc4b573e822c70e76A7512 answer=7305383 decimals=8 updatedAt=1793390721",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99982161 decimals=8 updatedAt=1793390719",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230652563976034594969359200",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2102548467027843430983827520600849575"
+      ]
+    },
+    {
+      "txHash": "0x1d9bdbf1ba28fd994d543678ad2864d170d49605ab6b75974f457accae4253c4",
+      "blockNumber": "96468609",
+      "pricedAtBlock": "96468608",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbc033B95321dBe1183817F73012Ff4c0091E125d",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250000",
+      "usdcValue": "250000",
+      "telValue": "173041197055303539866",
+      "telPerWholeUsdc": "692.164788",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230691939743540590870083762",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2084482242618409617070331129463166688"
+      ]
+    },
+    {
+      "txHash": "0xb58be975ca600e50bd4d6db6c3175c7a64be65e209503f1c90cda8777089fe8f",
+      "blockNumber": "96469485",
+      "pricedAtBlock": "96469484",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x2a8A49dB6A5964b1dDBFa86FDbf2f09048824Fcd",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "15030000",
+      "usdcValue": "15030000",
+      "telValue": "10328400911239844367216",
+      "telPerWholeUsdc": "687.185689",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230755194602378352616112025",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2076972990209410399508035097404650433"
+      ]
+    },
+    {
+      "txHash": "0x1a217cf342925da439288e3fe9bf0f021f3c86ca328acd3b167d0831ca7c1878",
+      "blockNumber": "96482989",
+      "pricedAtBlock": "96482988",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1D55E04EA3fFd89602497B8bdA6f668654B743AA",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "238100",
+      "usdcValue": "238100",
+      "telValue": "163169755643138968882",
+      "telPerWholeUsdc": "685.299267",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230914086371669749438056865",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2074124398644291009693366837528874901"
+      ]
+    },
+    {
+      "txHash": "0xa3a5f5cb25d041bd4625a8a259a9f600e6c74aa1b6f42ff2e59921d9985e7b9a",
+      "blockNumber": "96487530",
+      "pricedAtBlock": "96487529",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x8c15ba71Ff91FAA366bD2Aa1666A2Ecdbc772a5a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2500000",
+      "usdcValue": "2500000",
+      "telValue": "1721094954173203848993",
+      "telPerWholeUsdc": "688.437981",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230927267171130923367527458",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2078869128704312757424144179431812905"
+      ]
+    },
+    {
+      "txHash": "0x3da07a3d30d4d3114e15176e75ef26673077fbaea1f97cee2664665941d23f72",
+      "blockNumber": "96489088",
+      "pricedAtBlock": "96489087",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1580F7EA5e838D123A350b56df026dFb5c2F9747",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "3796933",
+      "usdcValue": "3796933",
+      "telValue": "2625442075493346773318",
+      "telPerWholeUsdc": "691.463893",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230872077941750217183557545",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2083431325756543339649753060006746712"
+      ]
+    },
+    {
+      "txHash": "0x3759fa9d232e0fa936099fcbf317bc6ac07992443a70f202c798f3aa13d8d4e2",
+      "blockNumber": "96492788",
+      "pricedAtBlock": "96492787",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1F91D062e0f8B461D863eBCe7a1839A8524A7B36",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1750000",
+      "usdcValue": "1750000",
+      "telValue": "1210062863954852407521",
+      "telPerWholeUsdc": "691.464493",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230837691206755210640989830",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2083431325756543339649753060006746712"
+      ]
+    },
+    {
+      "txHash": "0x3cedadc8981306bb8e747805bd3c14e07a5e518b1ab1109c2e5162c9aae1f0ff",
+      "blockNumber": "96503628",
+      "pricedAtBlock": "96503627",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x387c310a3cC65aa12BC11CAF67a17b4a8693ed5e",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x311434160D7537be358930def317AfB606C0D737",
+      "symbol": "NAKA",
+      "decimals": 18,
+      "amount": "32210683650000000000",
+      "usdcValue": "2497802",
+      "telValue": "1714373845043679813074",
+      "telPerWholeUsdc": "686.352829",
+      "sources": [
+        "quickswap-v2 0x9EB792c780d3E3714f245c596C8c8993bF6fC605 against USDC.e reserve0=28661188237 reserve1=369603461765699507138612 depthUsd=28655.169387; chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99979000 decimals=8 updatedAt=1793460886",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99979000 decimals=8 updatedAt=1793460886",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230984768357322664022541302",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2075719991887149112353609197404199720"
+      ]
+    },
+    {
+      "txHash": "0x663c1d08163aa4f7a50933b5595498707b220569c4cd550e5d540dde2752a76e",
+      "blockNumber": "96508281",
+      "pricedAtBlock": "96508280",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x592dcda143FD532f1a3Ee492f9D22b4ef41645EC",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "12700000",
+      "usdcValue": "12700000",
+      "telValue": "8738811093975326831251",
+      "telPerWholeUsdc": "688.095361",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231189791304549798274109304",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2078358647784622443014383722239742493"
+      ]
+    },
+    {
+      "txHash": "0xe8c7f754fe75e4fa4d7c19112a66a519bfb45c56e3d017fd960fd3d097435513",
+      "blockNumber": "96508942",
+      "pricedAtBlock": "96508941",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xA271d7ad0ce0b28cdc464dfD5F3A66B4d55B5Acc",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "341899353274378067366",
+      "telPerWholeUsdc": "683.798706",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231266506675543818399586154",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2071861573228426813082722625645483658"
+      ]
+    },
+    {
+      "txHash": "0x1338c9cc323b71811a2de44864205842fad52d5b90b732db2619e6e435207140",
+      "blockNumber": "96511671",
+      "pricedAtBlock": "96511670",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x42f61c2C7C77131A551f1130Db66fc25Fe181e82",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "342306094567154633604",
+      "telPerWholeUsdc": "684.612189",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231274719025650123017629807",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2073093819055719937809153650796546421"
+      ]
+    },
+    {
+      "txHash": "0x05a62f8ff9d9712cc7b13d5da7eb057366aa5a0232dca71d8501643d81d269ca",
+      "blockNumber": "96525981",
+      "pricedAtBlock": "96525980",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x8c15ba71Ff91FAA366bD2Aa1666A2Ecdbc772a5a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2500000",
+      "usdcValue": "2500000",
+      "telValue": "1707282100661520815424",
+      "telPerWholeUsdc": "682.912840",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231356752370602329198909814",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2070521440641028634925154627529073511"
+      ]
+    },
+    {
+      "txHash": "0x072ffd90cb44c402a23c040047533af9db41de99965bf318a214e132fda0776f",
+      "blockNumber": "96526452",
+      "pricedAtBlock": "96526451",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x00D3922bFFC324469C46d833058Fa967456E766a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "350000",
+      "usdcValue": "350000",
+      "telValue": "238149202529320207032",
+      "telPerWholeUsdc": "680.426292",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231401727343090841195290443",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2066749698524428507081912794747933098"
+      ]
+    },
+    {
+      "txHash": "0x5d954ebb5975fba6eaebba376a558a0d43b89e0bae51fd8288e15ff51543c758",
+      "blockNumber": "96526618",
+      "pricedAtBlock": "96526617",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x25726A8536b3168dCaB79F26cf3289Bf5293A4c0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec",
+      "symbol": "SHIB",
+      "decimals": 18,
+      "amount": "256636162890048965260096",
+      "usdcValue": "1206452",
+      "telValue": "820902101878969090642",
+      "telPerWholeUsdc": "680.426292",
+      "sources": [
+        "chainlink 0x3710abeb1A0Fc7C2EC59C26c8DAA7a448ff6125A answer=470 decimals=8 updatedAt=1793494975",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99978227 decimals=8 updatedAt=1793495350",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231401727343090841195290443",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2066749698524428507081912794747933098"
+      ]
+    },
+    {
+      "txHash": "0x744bc5860cf16d947d534e17591584be1eecff08c5f5822e20f919754072f23a",
+      "blockNumber": "96527935",
+      "pricedAtBlock": "96527934",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x8c15ba71Ff91FAA366bD2Aa1666A2Ecdbc772a5a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5000000",
+      "usdcValue": "5000000",
+      "telValue": "3399452625555859839533",
+      "telPerWholeUsdc": "679.890525",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231430238725172174499555480",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2065936602105038097208552607545840073"
+      ]
+    },
+    {
+      "txHash": "0x7c0122af765f659c9249d8309c2f434aa31f6f6e6761696f114cdf8430ea6ab0",
+      "blockNumber": "96531828",
+      "pricedAtBlock": "96531827",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x2839BD971F8eB90935aA74416D7e213a4832994a",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec",
+      "symbol": "SHIB",
+      "decimals": 18,
+      "amount": "10525974260698141599019",
+      "usdcValue": "49166",
+      "telValue": "33295391607274030493",
+      "telPerWholeUsdc": "677.197583",
+      "sources": [
+        "chainlink 0x3710abeb1A0Fc7C2EC59C26c8DAA7a448ff6125A answer=467 decimals=8 updatedAt=1793499105",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99979384 decimals=8 updatedAt=1793503197",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231484570347972909113400502",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2061842528050431958648003894882563545"
+      ]
+    },
+    {
+      "txHash": "0x0730eb029fce926ca374c519ab66333cf84d345613b6276b4686ffdafacc57ab",
+      "blockNumber": "96535361",
+      "pricedAtBlock": "96535360",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x02CEc8b3E5DB75907C2DeE0E7d77C2304F76F55f",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "295000",
+      "usdcValue": "295000",
+      "telValue": "200219720574386320374",
+      "telPerWholeUsdc": "678.710917",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231489094041450645246639730",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2064145160635521054352763692706909084"
+      ]
+    },
+    {
+      "txHash": "0xfa3886673585f1663470a8ae717a5266b67b724dc7d1fe62050d67f53f20b17d",
+      "blockNumber": "96541963",
+      "pricedAtBlock": "96541962",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xE6D850e35777DD418D67cc0B28D6BAbEEB8edE54",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "174950",
+      "usdcValue": "174950",
+      "telValue": "118740461095487178117",
+      "telPerWholeUsdc": "678.710837",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231493721158968633569560129",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2064145160635521054352763692706909084"
+      ]
+    },
+    {
+      "txHash": "0x14deaf25f65a7799bf3a15c117007e3ba6de73a11bb6e396ab17adc166a343b9",
+      "blockNumber": "96576179",
+      "pricedAtBlock": "96576178",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x48682644c1e8529338e46e7DdabA4383C1fceBb1",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "10000000",
+      "usdcValue": "10000000",
+      "telValue": "6953185089874991366793",
+      "telPerWholeUsdc": "695.318508",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231231458886639192806928377",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2089239850989298408605955001035241207"
+      ]
+    },
+    {
+      "txHash": "0xabcf347cf32cb205a65f82e70d2a8adeaf985f710df012f1f667011261531ca2",
+      "blockNumber": "96576493",
+      "pricedAtBlock": "96576492",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x48682644c1e8529338e46e7DdabA4383C1fceBb1",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2503250",
+      "usdcValue": "2503250",
+      "telValue": "1727465041471160926743",
+      "telPerWholeUsdc": "690.088901",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231310315525207194389300164",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2081370330755701335040459199135723616"
+      ]
+    },
+    {
+      "txHash": "0x38a83e690395ddb1908e4f2076b4d07d49d3ac302ad0e8538b9991d1fd446d5b",
+      "blockNumber": "96579812",
+      "pricedAtBlock": "96579811",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd3C0B337ba24049b1EC2800d8A5eCa7Da411942B",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "3000000",
+      "usdcValue": "3000000",
+      "telValue": "2085703402892901564864",
+      "telPerWholeUsdc": "695.234467",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231250468164474421690899019",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2089114087878499313008562211027045933"
+      ]
+    },
+    {
+      "txHash": "0x74f622cbad6875120c825c23a44ad1a930de271e6bd60b5f8b4b7ca97031ab6e",
+      "blockNumber": "96584816",
+      "pricedAtBlock": "96584815",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x25726A8536b3168dCaB79F26cf3289Bf5293A4c0",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec",
+      "symbol": "SHIB",
+      "decimals": 18,
+      "amount": "131634819532909600000000",
+      "usdcValue": "618846",
+      "telValue": "423089945990909755214",
+      "telPerWholeUsdc": "683.675179",
+      "sources": [
+        "chainlink 0x3710abeb1A0Fc7C2EC59C26c8DAA7a448ff6125A answer=470 decimals=8 updatedAt=1793581777",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99973696 decimals=8 updatedAt=1793582679",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231448057282824381327131032",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2071679172005973057090365312371782441"
+      ]
+    },
+    {
+      "txHash": "0xc516a963a3504d1f3f816da967d807c1cd86fffab4992467c3ab22fe2ddb5e82",
+      "blockNumber": "96587443",
+      "pricedAtBlock": "96587442",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x436aCB00107faBb69b486e2C7F4654bB37b02c41",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1125000",
+      "usdcValue": "1125000",
+      "telValue": "769134525120294869106",
+      "telPerWholeUsdc": "683.675133",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231450699086986267572913042",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2071679172005973057090365312371782441"
+      ]
+    },
+    {
+      "txHash": "0x388c0a70ae8ed5cc893464754078aec0c5e51e956f8650e371f53ad9fe98b69a",
+      "blockNumber": "96597659",
+      "pricedAtBlock": "96597658",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xc17f6Bb9449842e48747b47A9B0da7232e0Cc06F",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "336500",
+      "usdcValue": "336500",
+      "telValue": "234345024119041546610",
+      "telPerWholeUsdc": "696.419090",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229709409892179026175038136",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2090852503007959344681164453870141856"
+      ]
+    },
+    {
+      "txHash": "0x4de3504b0c71ed4e775220b5d3a1e5ce108ce3f5a7d9a51d8a6c2bbf62c56332",
+      "blockNumber": "96608809",
+      "pricedAtBlock": "96608808",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7Ed1A40f4DD91De686eBD008F7f65f1F4B659e6D",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "99599",
+      "usdcValue": "99599",
+      "telValue": "71640379427317528296",
+      "telPerWholeUsdc": "719.288139",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229378363247530011815685215",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2124896093555554557895814818324680171"
+      ]
+    },
+    {
+      "txHash": "0x4c718b04fc9a50ab182faf348beb3172a510fbd538a1c222d144ec8fc2c8bea3",
+      "blockNumber": "96609628",
+      "pricedAtBlock": "96609627",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xf6fe8Ac40FdF3e16F7D78B8743Ff73068ceAd1DD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "213941",
+      "usdcValue": "213941",
+      "telValue": "153737565011657635666",
+      "telPerWholeUsdc": "718.597954",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229386234194591084116405404",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2123876599453516929041020114025284419"
+      ]
+    },
+    {
+      "txHash": "0x20698f3fb42353939b23431bd0741336d1093e03fa6b013e45ee134153c0d538",
+      "blockNumber": "96614940",
+      "pricedAtBlock": "96614939",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xe486BF400563121D4c3908F311a7ACACc311D45A",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "760300",
+      "usdcValue": "760300",
+      "telValue": "545717866117029236309",
+      "telPerWholeUsdc": "717.766494",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230561536071192417196034433",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2122679007085634872366299707042930445"
+      ]
+    },
+    {
+      "txHash": "0xc5769e752295051602538f1478b0fe60c99f69cd849c5167a1b64040598a3859",
+      "blockNumber": "96616381",
+      "pricedAtBlock": "96616380",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xd3C0B337ba24049b1EC2800d8A5eCa7Da411942B",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "15000",
+      "usdcValue": "15000",
+      "telValue": "10781941615402823897",
+      "telPerWholeUsdc": "718.796107",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230545161352229267144513136",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2124200479547465137464207651588536885"
+      ]
+    },
+    {
+      "txHash": "0x34892c85b6ea5057be42065137bfaf53b97c57a6d99915f8da0215f17ac39ec0",
+      "blockNumber": "96616696",
+      "pricedAtBlock": "96616695",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x98777901068d626E5c074C5D92d23d8968742574",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "2100000000000000000",
+      "usdcValue": "187539",
+      "telValue": "134802770651892741886",
+      "telPerWholeUsdc": "718.796107",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=8927499 decimals=8 updatedAt=1793630475",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99966849 decimals=8 updatedAt=1793630469",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79230545161352229267144513136",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2124200479547465137464207651588536885"
+      ]
+    },
+    {
+      "txHash": "0x1dda69eddcbff0de7ebd0db03c4a02b8c0a6cd4f317fb88f97fcbddd67a1e0dd",
+      "blockNumber": "96620390",
+      "pricedAtBlock": "96620389",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xFa37e79997609f9C5565481141D5f1182F41f41f",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5000000",
+      "usdcValue": "5000000",
+      "telValue": "3625064998464721489661",
+      "telPerWholeUsdc": "725.012999",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229603722400444574433175557",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2133341494046401057092723234774673526"
+      ]
+    },
+    {
+      "txHash": "0xcac43bc36f78153da75bfc8eb312adf903b7c146c98fdea27f977dec64cf203a",
+      "blockNumber": "96623097",
+      "pricedAtBlock": "96623096",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x9342fD3f10101019Cf9e6774640957fa1d7A78B2",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "502450",
+      "usdcValue": "502450",
+      "telValue": "367631000398046965272",
+      "telPerWholeUsdc": "731.676784",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229730176039702860988334094",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2143126540523897552185131432010238698"
+      ]
+    },
+    {
+      "txHash": "0x5f07e9f0c2b8fcfe26ac6c7fc47aa08588c4e55ce704768068a6ead6be87ddd1",
+      "blockNumber": "96623545",
+      "pricedAtBlock": "96623544",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xEe5358d1d36262CeFC36478E37A718FA4d7847eB",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "780500",
+      "usdcValue": "780500",
+      "telValue": "572319833537554963198",
+      "telPerWholeUsdc": "733.273329",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229588631702211647238596978",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2145459622703962291106496015177575283"
+      ]
+    },
+    {
+      "txHash": "0x4ad79ced255d0806ac30ffa675179ce8c57e6c51865a1343ef645a754d454e5f",
+      "blockNumber": "96628964",
+      "pricedAtBlock": "96628963",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x0133d798085aD1b4f1Fd7839684Bcc8d27D22Af7",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1250050",
+      "usdcValue": "1250050",
+      "telValue": "920433329910800562080",
+      "telPerWholeUsdc": "736.317211",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229620774007422108578853320",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2149908878815095985634096395022533127"
+      ]
+    },
+    {
+      "txHash": "0x3a2b9e3ff3de11b8fc6924a155298ec8e27296ef887c79e89a194198f017269d",
+      "blockNumber": "96630293",
+      "pricedAtBlock": "96630292",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xEaE6AaAeb40B9930e5Cb7548aA361Fd9E4CbAa24",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "1662572992450000000",
+      "usdcValue": "146340",
+      "telValue": "107509974463039985003",
+      "telPerWholeUsdc": "734.654749",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=8798401 decimals=8 updatedAt=1793650876",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99958333 decimals=8 updatedAt=1793650866",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229584355691065761171247842",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2147479480728401564982989859415101229"
+      ]
+    },
+    {
+      "txHash": "0x660ec06ed6eaffeb8f48f54c1a5e1ab6d3a6261123932402e765a347cb2e4570",
+      "blockNumber": "96632445",
+      "pricedAtBlock": "96632444",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7E4Cd72d70c8A969AC2489af74aFa34F40c65Efe",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1095692A6237d83C6a72F3F5eFEdb9A670C49223",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "203684",
+      "usdcValue": "203684",
+      "telValue": "149534507667647517903",
+      "telPerWholeUsdc": "734.149504",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229590887985327308103375015",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2146741086771503719288285471477592699"
+      ]
+    },
+    {
+      "txHash": "0x3afc38af48529c8df745d7d17ca0c22a1f6c95d9da3cd71225b8730c421dfdc4",
+      "blockNumber": "96633848",
+      "pricedAtBlock": "96633847",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xf6fe8Ac40FdF3e16F7D78B8743Ff73068ceAd1DD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250000",
+      "usdcValue": "250000",
+      "telValue": "179297070399947889431",
+      "telPerWholeUsdc": "717.188281",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229858350770954626303859538",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2121805016742276579424305195581982286"
+      ]
+    },
+    {
+      "txHash": "0x05069a98167b7cce9ef2a3e69e40b6cee7b0e941701445ae36d6681cf36ff705",
+      "blockNumber": "96633849",
+      "pricedAtBlock": "96633848",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x1C0357bBaeC65A3f909490A8b2150323710a3d81",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "3254835",
+      "usdcValue": "3254835",
+      "telValue": "2333458055862429916559",
+      "telPerWholeUsdc": "716.920536",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229861814102240223627263718",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2121409010568868721952986790096079573"
+      ]
+    },
+    {
+      "txHash": "0x31fd445e46017046829a69aa9211b48d0bf08a82fd7314d30d84390f771b80c9",
+      "blockNumber": "96637784",
+      "pricedAtBlock": "96637783",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x9A07C2fB7D7894148d26432d5C2d4A87F1f8682E",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "50000",
+      "usdcValue": "50000",
+      "telValue": "36070850233188132662",
+      "telPerWholeUsdc": "721.417004",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229770318736600912744538515",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2128048807445536290192686152814251826"
+      ]
+    },
+    {
+      "txHash": "0xac5fdb0851c183fecbd4eab60aabc0f2435b4dbe938250115012db041eb3ceff",
+      "blockNumber": "96638928",
+      "pricedAtBlock": "96638927",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x3b497F9471F8cFF3773fFCa6A330c9b5188fe84A",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "500000",
+      "usdcValue": "500000",
+      "telValue": "366036811382167912864",
+      "telPerWholeUsdc": "732.073622",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229632438022133847354169339",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2143704999088113450803518340623045859"
+      ]
+    },
+    {
+      "txHash": "0x757c4c0cfcffcb9cf8b6c5ee07af8d54750d38af8b1d2dc0a4dc855b6537d2c6",
+      "blockNumber": "96639129",
+      "pricedAtBlock": "96639128",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xf6fe8Ac40FdF3e16F7D78B8743Ff73068ceAd1DD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250000",
+      "usdcValue": "250000",
+      "telValue": "183252737711501845003",
+      "telPerWholeUsdc": "733.010950",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229620357684262309190753008",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2145076605160498725082164087144935859"
+      ]
+    },
+    {
+      "txHash": "0xce6615b4b0c688ae08a3e57493b988678c2c1a4a343957c786ca4f0a5c361b42",
+      "blockNumber": "96640713",
+      "pricedAtBlock": "96640712",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x436aCB00107faBb69b486e2C7F4654bB37b02c41",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1250000",
+      "usdcValue": "1250000",
+      "telValue": "916593663032897016783",
+      "telPerWholeUsdc": "733.274930",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229600376963343857627736089",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2145462283058416473425160130344724607"
+      ]
+    },
+    {
+      "txHash": "0x0b908e2b26c2d3d4a227e99a8153de2b05492aa35177d0d786972f416c666fc0",
+      "blockNumber": "96641253",
+      "pricedAtBlock": "96641252",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x880cd618B4cA66bBb8862558954d8473d7b0C867",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "125000",
+      "usdcValue": "125000",
+      "telValue": "91886665504747524152",
+      "telPerWholeUsdc": "735.093324",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229577105593726061523050069",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2148120190613892182394144995783134897"
+      ]
+    },
+    {
+      "txHash": "0xecbc54260f79fb9337713711d43a76795317444a8c64b4eb4347321cdaafb3a1",
+      "blockNumber": "96641828",
+      "pricedAtBlock": "96641827",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xA2cfCc9E68d9138ED4eacF9b7E2141D9B41C6eCF",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x0000000000000000000000000000000000001010",
+      "symbol": "POL",
+      "decimals": 18,
+      "amount": "1276622688450000000",
+      "usdcValue": "112065",
+      "telValue": "82392968884526283193",
+      "telPerWholeUsdc": "735.222231",
+      "sources": [
+        "chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=8775249 decimals=8 updatedAt=1793668189",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99965579 decimals=8 updatedAt=1793668191",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229550814219981931887273011",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2148307819244047346731849858009818496"
+      ]
+    },
+    {
+      "txHash": "0x296bcaf2a6828ba358192b9da18d357b0ff4583e7511a18b43a4d78537fd110a",
+      "blockNumber": "96649496",
+      "pricedAtBlock": "96649495",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x436aCB00107faBb69b486e2C7F4654bB37b02c41",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1250000",
+      "usdcValue": "1250000",
+      "telValue": "948829806201524933434",
+      "telPerWholeUsdc": "759.063844",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229135111878138937644626636",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2182850879410619500357412768058806449"
+      ]
+    },
+    {
+      "txHash": "0x105aeae535ee570e43115e4539a29645510427212d727a96afd03e29e277c25f",
+      "blockNumber": "96653104",
+      "pricedAtBlock": "96653103",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5eDD2aCb436146b7a8ed9af42677Bd354bFCbc30",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2106225",
+      "usdcValue": "2106225",
+      "telValue": "1610648653497517401167",
+      "telPerWholeUsdc": "764.708734",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229076335405315043221108482",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2190950764614830365997640041108681430"
+      ]
+    },
+    {
+      "txHash": "0x22b976043a80383ff907350dca6f20d7e8d89542aec067adaacd45f0e9f515f4",
+      "blockNumber": "96653422",
+      "pricedAtBlock": "96653421",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x5eDD2aCb436146b7a8ed9af42677Bd354bFCbc30",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5000000",
+      "usdcValue": "5000000",
+      "telValue": "3823543670542124894461",
+      "telPerWholeUsdc": "764.708734",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229076335405315043221108482",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2190950764614830365997640041108681430"
+      ]
+    },
+    {
+      "txHash": "0xe84a44d12a75e2259a171f0aa821ab459752a6df2d4372e3c0037535d7571445",
+      "blockNumber": "96655358",
+      "pricedAtBlock": "96655357",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7011467e458B4cEEED928bac3E178Ce7EB892F2d",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "20113574",
+      "usdcValue": "20113574",
+      "telValue": "15333696545613596682745",
+      "telPerWholeUsdc": "762.355638",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229161300983602502799328861",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2187579611015947326858972488424645172"
+      ]
+    },
+    {
+      "txHash": "0x27709de4a571fa66b81b9fdb0ce4d93a8d623a8403f3c7fe60865a18a5d2108c",
+      "blockNumber": "96656022",
+      "pricedAtBlock": "96656021",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7011467e458B4cEEED928bac3E178Ce7EB892F2d",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "6018675",
+      "usdcValue": "6018675",
+      "telValue": "4561215111028224115693",
+      "telPerWholeUsdc": "757.843729",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229202294186926261115296647",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2181097672046658110482058231113880881"
+      ]
+    },
+    {
+      "txHash": "0x5d452128bffcba95fd6b5b29cdc9b4a8d30e9f7681424651325d24fe000cb0cd",
+      "blockNumber": "96656819",
+      "pricedAtBlock": "96656818",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7011467e458B4cEEED928bac3E178Ce7EB892F2d",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "575000",
+      "usdcValue": "575000",
+      "telValue": "433944295697180954867",
+      "telPerWholeUsdc": "754.685731",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229240424565039181686630031",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2176549567154671844022960406461462505"
+      ]
+    },
+    {
+      "txHash": "0x1bbe10b337009b5b97c3645ca197165a12b0ce8025ec2645f942337d50e1afeb",
+      "blockNumber": "96663492",
+      "pricedAtBlock": "96663491",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x4E2069d03340c94A9C79e31dd93D577d82C83b22",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "121950",
+      "usdcValue": "121950",
+      "telValue": "92302196106565923648",
+      "telPerWholeUsdc": "756.885576",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229220940145700544680140230",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2179718952020665607754480008252396701"
+      ]
+    },
+    {
+      "txHash": "0x2a245f21fe5a84fbab172bc6546c31bc8e1ca96cc3b047de0a903997c40ea79a",
+      "blockNumber": "96663588",
+      "pricedAtBlock": "96663587",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xfE0F875e854D202f498a0B3F52d08ee258DC9A4b",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250706",
+      "usdcValue": "250706",
+      "telValue": "189755755449714772071",
+      "telPerWholeUsdc": "756.885576",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229220940145700544680140230",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2179718952020665607754480008252396701"
+      ]
+    },
+    {
+      "txHash": "0xbc00ce252b2f8cfb52036fd26a72b788549e7e416e5fcf2140280f305e43898f",
+      "blockNumber": "96663731",
+      "pricedAtBlock": "96663730",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xfE0F875e854D202f498a0B3F52d08ee258DC9A4b",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "90000",
+      "usdcValue": "90000",
+      "telValue": "68119737251691928431",
+      "telPerWholeUsdc": "756.885969",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229200395348145736076160979",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2179718952020665607754480008252396701"
+      ]
+    },
+    {
+      "txHash": "0x0cee28a15a5b3faba49002253b5577aa26d08ec9190eb049392c32896963f2ae",
+      "blockNumber": "96664211",
+      "pricedAtBlock": "96664210",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xf6fe8Ac40FdF3e16F7D78B8743Ff73068ceAd1DD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250000",
+      "usdcValue": "250000",
+      "telValue": "188605566113266541149",
+      "telPerWholeUsdc": "754.422264",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229229841636596509501569991",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2176169317347882584048910697234115925"
+      ]
+    },
+    {
+      "txHash": "0x5ccc71e03d1bdec99c6789a2211e89378e4bf56cb43b227bcdc1e9f0aef103d9",
+      "blockNumber": "96668864",
+      "pricedAtBlock": "96668863",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xdC2F100fCabBa1660d8714E2F15664488Ab4F25D",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "125000",
+      "usdcValue": "125000",
+      "telValue": "94646798430358064086",
+      "telPerWholeUsdc": "757.174387",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229293976753514784044744641",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2180136787955158044406603353845568116"
+      ]
+    },
+    {
+      "txHash": "0x31ac4f402bda7213d6cc083cb84a177eb2d3f0a358cf0af57cf430a758ccdd7a",
+      "blockNumber": "96669957",
+      "pricedAtBlock": "96669956",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xf6fe8Ac40FdF3e16F7D78B8743Ff73068ceAd1DD",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "250000",
+      "usdcValue": "250000",
+      "telValue": "189045192503700781017",
+      "telPerWholeUsdc": "756.180770",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229288725477862140717433891",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2178705709622972964649106038091638807"
+      ]
+    },
+    {
+      "txHash": "0xcd32a5126a255ea03a77588c1eb6b21a97aa6e03ad651ac7cec39aa8b2bb1c76",
+      "blockNumber": "96674774",
+      "pricedAtBlock": "96674773",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x9D72Bc5fFc92FeF26a8aE696a3DAD16BaD6E8a75",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0xE261D618a959aFfFd53168Cd07D12E37B26761db",
+      "symbol": "DIMO",
+      "decimals": 18,
+      "amount": "73590000000000000000",
+      "usdcValue": "1284056",
+      "telValue": "959905068922738493973",
+      "telPerWholeUsdc": "747.556695",
+      "sources": [
+        "uniswap-v3 fee=10000 0x41e64a5Bc929fA8E6a9C8d7E3b81A13b21Ff3045 against WPOL sqrtPriceX96=179107281464222374705534071311 depthUsd=15019.892390; chainlink 0xAB594600376Ec9fD91F8e885dADF0CE036862dE0 answer=8914599 decimals=8 updatedAt=1793717595",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99969875 decimals=8 updatedAt=1793717598",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229389231583776729010099444",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2166249002833450148060139340807307634"
+      ]
+    },
+    {
+      "txHash": "0x944e22e80f58ace0aff5e3d4bff03bb0ecc566554254e64f18aacdf02f860f40",
+      "blockNumber": "96675668",
+      "pricedAtBlock": "96675667",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x7509FdCEc40eca94666a921654d22AbEFeb217bC",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "38334321",
+      "usdcValue": "38334321",
+      "telValue": "28827559977875540902270",
+      "telPerWholeUsdc": "752.003928",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229335987833558706370465868",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2172681521708011336433413887011205815"
+      ]
+    },
+    {
+      "txHash": "0x19ec8a0adf79a31fde13cec05dc897b6af277e67646352d559d097ecaf7273e8",
+      "blockNumber": "96686576",
+      "pricedAtBlock": "96686575",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x27dF802924227b28Ad0Bec076Bd7f1D223441bF5",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "1450000",
+      "usdcValue": "1450000",
+      "telValue": "1076963327586980648266",
+      "telPerWholeUsdc": "742.733329",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229457224797115498959840191",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2159251038549123117066791154242339237"
+      ]
+    },
+    {
+      "txHash": "0x8874cdae2d2fe3bb9c3065be682f6ba2aef796d888116839c20f6dc7e458fedb",
+      "blockNumber": "96691695",
+      "pricedAtBlock": "96691694",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xC4Ed9Ef14ad2245868245a07782E348a47B3A889",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "2500100",
+      "usdcValue": "2500100",
+      "telValue": "1853588359325915623270",
+      "telPerWholeUsdc": "741.405687",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79229422423968207363837704667",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2157319388395841568470946374297132711"
+      ]
+    }
+  ]
+}

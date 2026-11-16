@@ -17,9 +17,10 @@ const POLYGON_TEL_V3: Address = getAddress(
 /**
  * Legacy 2-decimal TEL on Polygon.
  *
- * The live AmirX contracts hardcode this token as `TELCOIN`, so it is still what user fees arrive
- * in even though rewards settle in TelcoinV3. Fee volume is detected against `config.feeToken`, which
- * points here until AmirX is upgraded to collect TelcoinV3.
+ * Still a fee token alongside TelcoinV3. AmirX's `TELCOIN` constant only fixes the token it sweeps,
+ * buys back into and pays referrals in, not the token a wallet sends it, so a period can receive fees
+ * in either TEL. Up to block 97,090,560 AmirX bought fees back into this token; from that block it
+ * runs `TelcoinSwapX`, which buys back into TelcoinV3 and rejects this token as a fee token.
  */
 const POLYGON_TEL_V2: Address = getAddress(
   "0xdF7837DE1F2Fa4631D716CF2502f8b230F1dcc32",
@@ -73,7 +74,10 @@ export const config = {
     // list of SimplePlugins, for use with the DeveloperIncentivesCalculator
     // `SimplePlugin_AMIRX`, the V3 referral plugin. The datasource decodes the V3
     // `ClaimableIncreased(address,uint256)` event and scales by the 18-decimal reward token, so only
-    // V3 plugins belong here.
+    // V3 plugins belong here. AmirX pays referrals into this plugin from block 97,090,560, when it
+    // started running `TelcoinSwapX`. Before that block it paid them in legacy TEL into the V2 plugin
+    // 0xDb0e60A38Bf7d04c8ae0B396A65E5aa550f9885A, which this list does not read, so a developer run
+    // over earlier blocks would see no referrals.
     [ChainId.Polygon]: [
       getAddress("0x5731ab138f5eb41dd62C722AeF8Bf3BE26cafEe5"),
     ],
@@ -121,31 +125,46 @@ export const config = {
    */
   },
   /**
-   * The token AmirX collects user fees in, per chain. Fee volume is detected as transfers of this
-   * token into AmirX.
+   * The TEL tokens AmirX can receive user fees in, per chain. Fee volume is detected as transfers of
+   * any of these tokens into AmirX, each read through its own `TokenTransferHistory`.
    *
-   * This is kept apart from `telToken` because the two move independently: rewards settle in
-   * TelcoinV3 as soon as the V3 plugin is live, while fees stay in whatever token the deployed AmirX
-   * hardcodes until AmirX itself is upgraded. Staker rewards are a share of fee volume, so the fee
-   * token's decimals cancel out of the reward math.
+   * This is kept apart from `telToken` because the two move independently. On Polygon, wallets pay
+   * fees in TelcoinV3 while legacy TEL is still in circulation, and AmirX's buyback lands in whichever
+   * TEL its implementation hardcodes, so both tokens carry fee volume across the cutover. Every fee is
+   * scaled into reward-token units before it is compared with anything, so the tokens' decimals do
+   * not have to match.
+   *
+   * Fees paid in a token outside this list leave no TEL in AmirX unless AmirX buys them back. The ones
+   * it did not buy back are valued in TEL per period by `backend/valueNonTelFees.ts`.
    */
-  feeToken: {
-    [ChainId.Polygon]: {
-      address: POLYGON_TEL_V2,
-      decimals: 2n,
-      chain: ChainId.Polygon,
-    },
-    [ChainId.Mainnet]: {
-      address: getAddress("0x467Bccd9d29f223BcE8043b84E8C8B282827790F"),
-      decimals: 2n,
-      chain: ChainId.Mainnet,
-    },
+  feeTokens: {
+    [ChainId.Polygon]: [
+      {
+        address: POLYGON_TEL_V2,
+        decimals: 2n,
+        chain: ChainId.Polygon,
+      },
+      {
+        address: POLYGON_TEL_V3,
+        decimals: 18n,
+        chain: ChainId.Polygon,
+      },
+    ],
+    [ChainId.Mainnet]: [
+      {
+        address: getAddress("0x467Bccd9d29f223BcE8043b84E8C8B282827790F"),
+        decimals: 2n,
+        chain: ChainId.Mainnet,
+      },
+    ],
     // the rehearsal's MockAmirX moves TelcoinV3, so fees and rewards share a token there
-    [ChainId.EthSepolia]: {
-      address: ETH_SEPOLIA_TEL_V3,
-      decimals: 18n,
-      chain: ChainId.EthSepolia,
-    },
+    [ChainId.EthSepolia]: [
+      {
+        address: ETH_SEPOLIA_TEL_V3,
+        decimals: 18n,
+        chain: ChainId.EthSepolia,
+      },
+    ],
   },
 } as const;
 
@@ -165,20 +184,22 @@ export function telTokenFor(chain: ChainId): Token {
 }
 
 /**
- * The token AmirX collects user fees in on a chain, or a thrown error if that chain has none.
+ * The TEL tokens AmirX can receive user fees in on a chain, or a thrown error if that chain has none.
  */
-export function feeTokenFor(chain: ChainId): Token {
-  const token = (config.feeToken as Partial<Record<ChainId, Token>>)[chain];
-  if (token === undefined) {
+export function feeTokensFor(chain: ChainId): Token[] {
+  const tokens = (
+    config.feeTokens as Partial<Record<ChainId, readonly Token[]>>
+  )[chain];
+  if (tokens === undefined || tokens.length === 0) {
     throw new Error(`No fee token is configured for chain ${chain}`);
   }
 
-  return token;
+  return [...tokens];
 }
 
 /**
- * Throws unless both the reward token and the fee token for every chain in `chains` have a real
- * address behind them.
+ * Throws unless the reward token and every fee token for every chain in `chains` have a real address
+ * behind them.
  *
  * Called at the start of a period run so that an unconfigured deployment fails immediately rather
  * than silently matching zero transfers and producing an empty reward set. Scoped to the chains the
@@ -186,10 +207,14 @@ export function feeTokenFor(chain: ChainId): Token {
  */
 export function assertTelTokensConfigured(chains: ChainId[]): void {
   for (const chain of chains) {
-    for (const [role, token] of [
+    const roles: Array<[string, Token]> = [
       ["TEL reward token", telTokenFor(chain)],
-      ["fee token", feeTokenFor(chain)],
-    ] as const) {
+      ...feeTokensFor(chain).map((token): [string, Token] => [
+        "fee token",
+        token,
+      ]),
+    ];
+    for (const [role, token] of roles) {
       if (token.address === zeroAddress) {
         throw new Error(
           `The ${role} address for chain ${token.chain} is unset. ` +

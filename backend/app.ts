@@ -8,7 +8,8 @@ import {
   assertTelTokensConfigured,
   chainIdForNetwork,
   config,
-  feeTokenFor,
+  feeTokensFor,
+  telTokenFor,
 } from "./config";
 import {
   assertHistorySettlesInRewardToken,
@@ -17,7 +18,17 @@ import {
   writeIncentivesToExcel,
   writeIncentivesToFile,
 } from "./helpers";
-import { TokenTransferHistory } from "./datasources/TokenTransferHistory";
+import {
+  FeeTransferSource,
+  TokenTransferHistory,
+} from "./datasources/TokenTransferHistory";
+import { fetchExecutorFeeSwaps } from "./datasources/AmirXFeeCensus";
+import {
+  assertFeeCoverage,
+  NonTelFeeHistory,
+  nonTelFeeValuationPath,
+  readNonTelFeeValuations,
+} from "./datasources/NonTelFeeValuations";
 import { StakerIncentivesCalculator } from "./calculators/StakerIncentivesCalculator";
 import { amirXs } from "./data/amirXs";
 import { stakingModules } from "./data/stakingModules";
@@ -103,16 +114,54 @@ async function main() {
     chain: viemChain,
     transport: http(config.rpcUrls[targetChain], { batch: true }),
   }) as PublicClient;
-  // fee volume is the token AmirX collects, which can lag the reward token across a cutover
-  const tokenTransferHistory = new TokenTransferHistory(
-    feeTokenFor(targetChain),
-    targetNetwork.startBlock,
-    targetNetwork.endBlock,
-    optimizededPublicClient
+  // fee volume is every TEL token AmirX receives fees in, one history per token
+  const feeTokens = feeTokensFor(targetChain);
+  const tokenTransferHistories = feeTokens.map(
+    (feeToken) =>
+      new TokenTransferHistory(
+        feeToken,
+        targetNetwork.startBlock,
+        targetNetwork.endBlock,
+        optimizededPublicClient
+      )
   );
 
   console.log("Fetching token transfers...");
-  await tokenTransferHistory.init();
+  await Promise.all(tokenTransferHistories.map((history) => history.init()));
+
+  // fees AmirX received in other tokens count at their TEL valuation, committed per period
+  const valuationPath = nonTelFeeValuationPath(period);
+  const valuationFile = readNonTelFeeValuations(valuationPath);
+  const feeSources: FeeTransferSource[] = [...tokenTransferHistories];
+  if (valuationFile !== undefined) {
+    console.log(`Reading non-TEL fee valuations from ${valuationPath}...`);
+    feeSources.push(
+      new NonTelFeeHistory(
+        telTokenFor(targetChain),
+        optimizededPublicClient,
+        valuationFile,
+        targetNetwork.startBlock,
+        targetNetwork.endBlock
+      )
+    );
+  }
+
+  // every fee-paying swap must reach the calculator exactly once, through TEL or a valuation
+  console.log("Checking that every fee-paying swap is counted...");
+  const feeSwaps = await fetchExecutorFeeSwaps(
+    optimizededPublicClient,
+    amirXs
+      .filter((amirX) => amirX.chain === targetChain)
+      .map((amirX) => amirX.address),
+    new Set(executorRegistry.executors.map((executor) => executor.address)),
+    targetNetwork.startBlock,
+    targetNetwork.endBlock
+  );
+  assertFeeCoverage(
+    feeSwaps,
+    feeTokens.map((token) => token.address),
+    valuationFile
+  );
 
   /**
    * @dev Initialize Calculators
@@ -122,7 +171,7 @@ async function main() {
   // This calculator calculates the referrals incentives for each staker
   console.log("Initializing stakers incentives calculator...");
   const stakerIncentivesCalculator = new StakerIncentivesCalculator(
-    [tokenTransferHistory],
+    feeSources,
     stakingModules,
     tanIssuanceHistories,
     amirXs,
