@@ -328,6 +328,9 @@ describe("StakerIncentivesCalculatorForkTest", () => {
       chain: ChainId.Polygon,
       address: mockStakingModule,
       abi: StakingModuleAbi,
+      kind: "sTEL" as const,
+      decimals: 18n,
+      deployBlock: startBlock,
     };
     const tanIssuanceHistory = {
       chain: ChainId.Polygon,

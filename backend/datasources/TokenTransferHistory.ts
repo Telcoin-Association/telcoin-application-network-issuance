@@ -28,6 +28,16 @@ export interface TokenTransferWithCalldata extends TokenTransfer {
 }
 
 /**
+ * A source of fee transfers into AmirX for one token on one chain: a `TokenTransferHistory` over a
+ * fee token, or the per-period TEL valuations of fees AmirX left in another token.
+ */
+export interface FeeTransferSource {
+  readonly token: DeepReadonly<Token>;
+  readonly client: PublicClient;
+  readonly transfers: DeepReadonly<TokenTransfer[]>;
+}
+
+/**
  * This class fetches and keeps track of transfer events for a given token within a specified block range.
  */
 export abstract class BaseTokenTransferHistory {

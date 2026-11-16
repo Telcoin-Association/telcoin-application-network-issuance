@@ -8,19 +8,20 @@ import {
 import { sepolia } from "viem/chains";
 import { ChainId, config } from "../config";
 import {
+  StakeCheckpoint,
   StakerIncentivesCalculator,
-  VoteCheckpoint,
 } from "../calculators/StakerIncentivesCalculator";
 import StakingModuleAbi from "../abi/StakingModuleAbi";
-import { sepoliaDeployments } from "../data/addressBooks";
+import { stakingModules, StakingModule } from "../data/stakingModules";
 
 /**
- * Exercises the V3 stake reader against the live StakingModule on Ethereum Sepolia.
+ * Exercises the sTEL balance reader against the live StakingModule on Ethereum Sepolia.
  *
- * V3 removed `StakeChanged` and `stakedByAt`, so the reward cap is now derived from the module's
- * `ERC20Votes` checkpoints. Those checkpoints are only meaningful against real staking activity:
- * accounts that staked in several tranches, accounts that burned sTEL by requesting a withdrawal,
- * and accounts that left entirely. Sepolia has all three, which no mock reproduces faithfully.
+ * Stake is each account's sTEL balance, rebuilt from the token's `Transfer` log since deployment. That
+ * rebuild is only meaningful against real staking activity: accounts that staked in several tranches,
+ * accounts that burned sTEL by requesting a withdrawal, and accounts that left entirely. Sepolia has
+ * all three, which no mock reproduces faithfully, and an archive node can check every rebuilt balance
+ * against `balanceOf` at the block it claims.
  *
  * Reads run against the chain head rather than a pinned block, so the assertions are differential
  * and structural rather than hardcoded totals. New staking activity changes the numbers but not
@@ -29,10 +30,7 @@ import { sepoliaDeployments } from "../data/addressBooks";
  * Requires `ETH_SEPOLIA_RPC_URL`, and is skipped without it.
  */
 
-/**
- * Accounts known to have staked on the Sepolia module. Their histories only ever grow, so naming
- * them keeps the test off an `eth_getLogs` sweep wide enough to trip provider range limits.
- */
+/** Accounts known to have staked on the Sepolia module. */
 const KNOWN_STAKERS: Address[] = [
   getAddress("0xdCe4Ef7679E8A81EEE8c71917b21EbbCef45B5BA"),
   getAddress("0xe1f34e19baA32e320f44dF1325A23a5EB75609c7"),
@@ -45,12 +43,17 @@ const NEVER_STAKED: Address = getAddress(
 );
 
 const rpcUrl = config.rpcUrls[ChainId.EthSepolia];
-const describeOrSkip = rpcUrl ? describe : describe.skip;
+const sepoliaModule = stakingModules.find(
+  (module) => module.chain === ChainId.EthSepolia,
+);
+const describeOrSkip = rpcUrl && sepoliaModule ? describe : describe.skip;
 
 describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () => {
   let client: PublicClient;
   let calculator: StakerIncentivesCalculator;
-  let stakingModule: Address;
+  let stakingModule: StakingModule;
+  let head: bigint;
+  let histories: Map<Address, StakeCheckpoint[]>;
 
   /**
    * The same quantity `durationWeightedStake` produces, computed the naive way: walk every block in
@@ -58,7 +61,7 @@ describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () 
    * makes it a useful check on the segment-weighted version.
    */
   function bruteForceAverage(
-    checkpoints: VoteCheckpoint[],
+    checkpoints: StakeCheckpoint[],
     fromBlock: bigint,
     toBlock: bigint,
   ): bigint {
@@ -72,40 +75,33 @@ describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () 
     return total / (toBlock - fromBlock);
   }
 
-  /** The value of the newest checkpoint at or before `block`, or zero if there is none. */
-  function stakeAt(checkpoints: VoteCheckpoint[], block: bigint): bigint {
+  /** The stake in effect at the end of `block`, or zero before the first checkpoint. */
+  function stakeAt(checkpoints: StakeCheckpoint[], block: bigint): bigint {
     let stake = 0n;
     for (const checkpoint of checkpoints) {
       if (checkpoint.blockNumber > block) break;
-      stake = checkpoint.votes;
+      stake = checkpoint.stake;
     }
     return stake;
   }
 
-  beforeAll(() => {
+  beforeAll(async () => {
     client = createPublicClient({
       batch: { multicall: true },
       chain: sepolia,
       transport: http(rpcUrl, { batch: true }),
     }) as PublicClient;
-
-    stakingModule = sepoliaDeployments.StakingModule;
+    stakingModule = sepoliaModule!;
 
     // only the stake reader is under test here, so the rest of the constructor is given the minimum
     // it validates: one chain, with the contracts that chain's reward cap is read from
     calculator = new StakerIncentivesCalculator(
       [{ token: config.telToken[ChainId.EthSepolia] } as any],
+      [stakingModule],
       [
         {
           chain: ChainId.EthSepolia,
-          address: stakingModule,
-          abi: StakingModuleAbi,
-        } as any,
-      ],
-      [
-        {
-          chain: ChainId.EthSepolia,
-          address: stakingModule,
+          address: stakingModule.address,
           abi: StakingModuleAbi,
         } as any,
       ],
@@ -115,126 +111,111 @@ describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () 
       { [ChainId.EthSepolia]: 0n },
       { [ChainId.EthSepolia]: 1n },
     );
-  });
 
-  it("reads a checkpoint history whose keys are ascending block numbers", async () => {
-    const histories = await Promise.all(
-      KNOWN_STAKERS.map((account) =>
-        calculator.fetchVoteCheckpoints(client, account, stakingModule),
-      ),
+    head = await client.getBlockNumber();
+    histories = await calculator.fetchStakeHistories(
+      client,
+      stakingModule,
+      [...KNOWN_STAKERS, NEVER_STAKED],
+      stakingModule.deployBlock,
+      head,
     );
+  }, 120_000);
 
+  it("rebuilds a history in chain order for every known staker", () => {
     // an environment where nobody has staked would let every assertion below pass vacuously
-    const totalCheckpoints = histories.reduce(
-      (sum, history) => sum + history.length,
+    const total = KNOWN_STAKERS.reduce(
+      (sum, account) => sum + histories.get(account)!.length,
       0,
     );
-    expect(totalCheckpoints).toBeGreaterThan(0);
+    expect(total).toBeGreaterThan(0);
 
-    const head = await client.getBlockNumber();
-    for (const history of histories) {
+    for (const account of KNOWN_STAKERS) {
+      const history = histories.get(account)!;
       for (let i = 1; i < history.length; i++) {
-        expect(history[i]!.blockNumber).toBeGreaterThan(
-          history[i - 1]!.blockNumber,
-        );
+        const [previous, current] = [history[i - 1]!, history[i]!];
+        expect(
+          current.blockNumber > previous.blockNumber ||
+            (current.blockNumber === previous.blockNumber &&
+              current.logIndex > previous.logIndex),
+        ).toBe(true);
       }
       for (const checkpoint of history) {
-        // the module leaves `clock()` at its default, so keys are block numbers, not timestamps
         expect(checkpoint.blockNumber).toBeLessThanOrEqual(head);
+        expect(checkpoint.stake).toBeGreaterThanOrEqual(0n);
       }
     }
-  }, 60_000);
+  });
 
-  it("agrees with getPastVotes at every checkpoint boundary", async () => {
+  it("agrees with balanceOf at the end of every block the balance moved in", async () => {
     const account = KNOWN_STAKERS[2]!;
-    const history = await calculator.fetchVoteCheckpoints(
-      client,
-      account,
-      stakingModule,
-    );
+    const history = histories.get(account)!;
     expect(history.length).toBeGreaterThan(1);
 
-    for (const checkpoint of history) {
-      const [atCheckpoint, justBefore] = await Promise.all([
+    const blocks = [...new Set(history.map((checkpoint) => checkpoint.blockNumber))];
+    for (const block of blocks) {
+      const [atBlock, justBefore] = await Promise.all([
         client.readContract({
-          address: stakingModule,
+          address: stakingModule.address,
           abi: StakingModuleAbi,
-          functionName: "getPastVotes",
-          args: [account, checkpoint.blockNumber],
+          functionName: "balanceOf",
+          args: [account],
+          blockNumber: block,
         }),
         client.readContract({
-          address: stakingModule,
+          address: stakingModule.address,
           abi: StakingModuleAbi,
-          functionName: "getPastVotes",
-          args: [account, checkpoint.blockNumber - 1n],
+          functionName: "balanceOf",
+          args: [account],
+          blockNumber: block - 1n,
         }),
       ]);
 
-      // a checkpoint at block k means the account holds that value from k onward
-      expect(atCheckpoint).toBe(checkpoint.votes);
-      expect(justBefore).toBe(stakeAt(history, checkpoint.blockNumber - 1n));
+      expect(atBlock).toBe(stakeAt(history, block));
+      expect(justBefore).toBe(stakeAt(history, block - 1n));
     }
-  }, 60_000);
+  }, 120_000);
 
-  it("ends its history at the account's current sTEL balance", async () => {
+  it("ends every history at the account's current sTEL balance", async () => {
     for (const account of KNOWN_STAKERS) {
-      const history = await calculator.fetchVoteCheckpoints(
-        client,
-        account,
-        stakingModule,
-      );
+      const history = histories.get(account)!;
       const balance = await client.readContract({
-        address: stakingModule,
+        address: stakingModule.address,
         abi: StakingModuleAbi,
         functionName: "balanceOf",
         args: [account],
+        blockNumber: head,
       });
 
-      // staking self-delegates on receipt, so votes and balance stay equal
-      const latest = history.length === 0 ? 0n : history[history.length - 1]!.votes;
+      const latest =
+        history.length === 0 ? 0n : history[history.length - 1]!.stake;
       expect(latest).toBe(balance);
     }
   }, 60_000);
 
-  it("weights stake by the blocks it was held for", async () => {
-    const account = KNOWN_STAKERS[2]!;
-    const history = await calculator.fetchVoteCheckpoints(
-      client,
-      account,
-      stakingModule,
-    );
+  it("weights stake by the blocks it was held for", () => {
+    const history = histories.get(KNOWN_STAKERS[2]!)!;
     expect(history.length).toBeGreaterThan(1);
 
     // a window straddling the account's real activity, so the average has something to average over
     const fromBlock = history[0]!.blockNumber - 50n;
     const toBlock = history[history.length - 1]!.blockNumber + 50n;
 
-    expect(calculator.durationWeightedStake(history, fromBlock, toBlock)).toBe(
-      bruteForceAverage(history, fromBlock, toBlock),
-    );
+    const average = calculator.durationWeightedStake(history, fromBlock, toBlock);
+    expect(average).toBe(bruteForceAverage(history, fromBlock, toBlock));
 
     // the average has to sit inside the range of levels actually held
-    const levels = [0n, ...history.map((checkpoint) => checkpoint.votes)];
-    const average = calculator.durationWeightedStake(
-      history,
-      fromBlock,
-      toBlock,
-    );
+    const levels = [0n, ...history.map((checkpoint) => checkpoint.stake)];
     expect(average).toBeGreaterThanOrEqual(
       levels.reduce((min, level) => (level < min ? level : min)),
     );
     expect(average).toBeLessThanOrEqual(
       levels.reduce((max, level) => (level > max ? level : max)),
     );
-  }, 60_000);
+  });
 
-  it("carries the opening balance through a window with no checkpoint in it", async () => {
-    const account = KNOWN_STAKERS[2]!;
-    const history = await calculator.fetchVoteCheckpoints(
-      client,
-      account,
-      stakingModule,
-    );
+  it("carries the opening balance through a window with no transfer in it", () => {
+    const history = histories.get(KNOWN_STAKERS[2]!)!;
     expect(history.length).toBeGreaterThan(0);
 
     const last = history[history.length - 1]!;
@@ -243,30 +224,22 @@ describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () 
 
     // nothing moved in this window, so the weighted average collapses to the level held throughout
     expect(calculator.durationWeightedStake(history, fromBlock, toBlock)).toBe(
-      last.votes,
+      last.stake,
     );
-  }, 60_000);
+  });
 
-  it("reports zero for an account that never staked", async () => {
-    const history = await calculator.fetchVoteCheckpoints(
-      client,
-      NEVER_STAKED,
-      stakingModule,
-    );
+  it("reports zero for an account that never staked", () => {
+    const history = histories.get(NEVER_STAKED)!;
 
     expect(history).toEqual([]);
     expect(calculator.durationWeightedStake(history, 0n, 1000n)).toBe(0n);
-  }, 60_000);
+  });
 
   it("batches every account into one average-stake map", async () => {
     const accounts = [...KNOWN_STAKERS, NEVER_STAKED];
-    const histories = await Promise.all(
-      accounts.map((account) =>
-        calculator.fetchVoteCheckpoints(client, account, stakingModule),
-      ),
-    );
-
-    const withHistory = histories.filter((history) => history.length > 0);
+    const withHistory = accounts
+      .map((account) => histories.get(account)!)
+      .filter((history) => history.length > 0);
     expect(withHistory.length).toBeGreaterThan(0);
     const fromBlock =
       withHistory.reduce(
@@ -274,22 +247,21 @@ describeOrSkip("StakerIncentivesCalculator on the Sepolia V3 StakingModule", () 
           history[0]!.blockNumber < min ? history[0]!.blockNumber : min,
         withHistory[0]![0]!.blockNumber,
       ) - 10n;
-    const toBlock = await client.getBlockNumber();
 
     const averages = await calculator.calculateAvgStakedAmountsPerAccount(
       client,
-      stakingModule,
+      [stakingModule],
       accounts,
       fromBlock,
-      toBlock,
+      head,
     );
 
     expect(averages.size).toBe(accounts.length);
-    accounts.forEach((account, i) => {
+    for (const account of accounts) {
       expect(averages.get(account)).toBe(
-        calculator.durationWeightedStake(histories[i]!, fromBlock, toBlock),
+        calculator.durationWeightedStake(histories.get(account)!, fromBlock, head),
       );
-    });
+    }
     expect(averages.get(NEVER_STAKED)).toBe(0n);
   }, 120_000);
 });

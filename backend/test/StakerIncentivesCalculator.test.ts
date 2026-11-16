@@ -11,9 +11,10 @@ import { executors } from "../data/executors";
 import { amirXs } from "../data/amirXs";
 import { stakingModules } from "../data/stakingModules";
 import {
-  VoteCheckpoint,
+  StakeCheckpoint,
   StakerIncentivesCalculator,
 } from "../calculators/StakerIncentivesCalculator";
+import { StakingModule } from "../data/stakingModules";
 import {
   mockToken,
   mockTelTransfers,
@@ -182,26 +183,37 @@ describe("StakerIncentivesCalculator", () => {
     );
 
     jest
-      .spyOn(calculator, "fetchVoteCheckpoints")
+      .spyOn(calculator, "fetchStakeHistories")
       .mockImplementation(
         async (
           client: PublicClient,
-          account: Address,
-          stakingModule: Address,
-        ): Promise<VoteCheckpoint[]> => {
-          // a single checkpoint before the period means the stake was held for its entire
-          // duration, so the duration-weighted average is exactly that amount
-          if (account.toString().startsWith(stakerSignal))
-            return Promise.resolve([
-              {
-                blockNumber: arbitraryStartBlock - 1n,
-                votes: getRandomBigInt(1, 2 ** 32),
-              },
-            ]);
-          // an account that never staked has no checkpoints at all
-          else if (account.toString().startsWith(nonstakerSignal))
-            return Promise.resolve([]);
-          else throw new Error("Invalid test data for fetchVoteCheckpoints");
+          stakingModule: StakingModule,
+          accounts: Address[],
+        ): Promise<Map<Address, StakeCheckpoint[]>> => {
+          const histories = new Map<Address, StakeCheckpoint[]>();
+          for (const account of accounts) {
+            if (
+              !account.toString().startsWith(stakerSignal) &&
+              !account.toString().startsWith(nonstakerSignal)
+            )
+              throw new Error("Invalid test data for fetchStakeHistories");
+            // Stakers hold sTEL from before the period, so the duration-weighted average is exactly
+            // that amount. Nobody holds V2 stake, and an account that never staked has no history.
+            histories.set(
+              account,
+              account.toString().startsWith(stakerSignal) &&
+                stakingModule.kind === "sTEL"
+                ? [
+                    {
+                      blockNumber: arbitraryStartBlock - 1n,
+                      logIndex: 0,
+                      stake: getRandomBigInt(1, 2 ** 32),
+                    },
+                  ]
+                : [],
+            );
+          }
+          return histories;
         },
       );
 
@@ -404,7 +416,7 @@ describe("StakerIncentivesCalculator", () => {
     }
   });
 
-  it("should compute the duration-weighted average stake from a checkpoint history", () => {
+  it("should compute the duration-weighted average stake from a stake history", () => {
     const startBlock = 10n;
     const endBlock = 30n;
 
@@ -412,46 +424,46 @@ describe("StakerIncentivesCalculator", () => {
     // opening entry sits before `startBlock` and stands for stake carried into the period.
     const cases: Array<{
       name: string;
-      checkpoints: VoteCheckpoint[];
+      checkpoints: StakeCheckpoint[];
       expectedAverageStakedAmount: bigint;
     }> = [
       {
         name: "even increasing stake",
         checkpoints: [
-          { blockNumber: startBlock - 9n, votes: 500n },
-          { blockNumber: startBlock + 5n, votes: 1000n },
-          { blockNumber: startBlock + 10n, votes: 1500n },
-          { blockNumber: startBlock + 15n, votes: 2000n },
+          { blockNumber: startBlock - 9n, logIndex: 0, stake: 500n },
+          { blockNumber: startBlock + 5n, logIndex: 0, stake: 1000n },
+          { blockNumber: startBlock + 10n, logIndex: 0, stake: 1500n },
+          { blockNumber: startBlock + 15n, logIndex: 0, stake: 2000n },
         ],
         expectedAverageStakedAmount: 1250n,
       },
       {
         name: "uneven increasing stake",
         checkpoints: [
-          { blockNumber: startBlock - 9n, votes: 800n },
-          { blockNumber: startBlock + 3n, votes: 1200n },
-          { blockNumber: startBlock + 8n, votes: 1600n },
-          { blockNumber: startBlock + 12n, votes: 2000n },
+          { blockNumber: startBlock - 9n, logIndex: 0, stake: 800n },
+          { blockNumber: startBlock + 3n, logIndex: 0, stake: 1200n },
+          { blockNumber: startBlock + 8n, logIndex: 0, stake: 1600n },
+          { blockNumber: startBlock + 12n, logIndex: 0, stake: 2000n },
         ],
         expectedAverageStakedAmount: 1540n,
       },
       {
         name: "even decreasing stake",
         checkpoints: [
-          { blockNumber: startBlock - 9n, votes: 2000n },
-          { blockNumber: startBlock + 5n, votes: 1500n },
-          { blockNumber: startBlock + 10n, votes: 1000n },
-          { blockNumber: startBlock + 15n, votes: 500n },
+          { blockNumber: startBlock - 9n, logIndex: 0, stake: 2000n },
+          { blockNumber: startBlock + 5n, logIndex: 0, stake: 1500n },
+          { blockNumber: startBlock + 10n, logIndex: 0, stake: 1000n },
+          { blockNumber: startBlock + 15n, logIndex: 0, stake: 500n },
         ],
         expectedAverageStakedAmount: 1250n,
       },
       {
         name: "uneven decreasing stake",
         checkpoints: [
-          { blockNumber: startBlock - 9n, votes: 2000n },
-          { blockNumber: startBlock + 3n, votes: 1600n },
-          { blockNumber: startBlock + 8n, votes: 1200n },
-          { blockNumber: startBlock + 12n, votes: 800n },
+          { blockNumber: startBlock - 9n, logIndex: 0, stake: 2000n },
+          { blockNumber: startBlock + 3n, logIndex: 0, stake: 1600n },
+          { blockNumber: startBlock + 8n, logIndex: 0, stake: 1200n },
+          { blockNumber: startBlock + 12n, logIndex: 0, stake: 800n },
         ],
         expectedAverageStakedAmount: 1260n,
       },
@@ -476,7 +488,7 @@ describe("StakerIncentivesCalculator", () => {
     // staked at the halfway point and held to the end
     expect(
       calculator.durationWeightedStake(
-        [{ blockNumber: 150n, votes: 1000n }],
+        [{ blockNumber: 150n, logIndex: 0, stake: 1000n }],
         startBlock,
         endBlock,
       ),
@@ -486,8 +498,8 @@ describe("StakerIncentivesCalculator", () => {
     expect(
       calculator.durationWeightedStake(
         [
-          { blockNumber: 50n, votes: 1000n },
-          { blockNumber: 150n, votes: 0n },
+          { blockNumber: 50n, logIndex: 0, stake: 1000n },
+          { blockNumber: 150n, logIndex: 0, stake: 0n },
         ],
         startBlock,
         endBlock,
@@ -498,8 +510,8 @@ describe("StakerIncentivesCalculator", () => {
     expect(
       calculator.durationWeightedStake(
         [
-          { blockNumber: 50n, votes: 1000n },
-          { blockNumber: 500n, votes: 9999n },
+          { blockNumber: 50n, logIndex: 0, stake: 1000n },
+          { blockNumber: 500n, logIndex: 0, stake: 9999n },
         ],
         startBlock,
         endBlock,
@@ -510,8 +522,8 @@ describe("StakerIncentivesCalculator", () => {
     expect(
       calculator.durationWeightedStake(
         [
-          { blockNumber: 150n, votes: 0n },
-          { blockNumber: 50n, votes: 1000n },
+          { blockNumber: 150n, logIndex: 0, stake: 0n },
+          { blockNumber: 50n, logIndex: 0, stake: 1000n },
         ],
         startBlock,
         endBlock,
@@ -928,17 +940,23 @@ describe("StakerIncentivesCalculator", () => {
         .mockResolvedValue([transfer]);
       // the payer holds 1,000,000 sTEL for the whole period; the referrer never staked
       jest
-        .spyOn(v3Calculator, "fetchVoteCheckpoints")
-        .mockImplementation(async (_client, account) =>
-          account === payer
-            ? [
-                {
-                  blockNumber: arbitraryStartBlock - 1n,
-                  votes: 1_000_000n * 10n ** 18n,
-                },
-              ]
-            : [],
-        );
+        .spyOn(v3Calculator, "fetchStakeHistories")
+        .mockImplementation(async (_client, stakingModule, accounts) => {
+          return new Map(
+            accounts.map((account) => [
+              account,
+              account === payer && stakingModule.kind === "sTEL"
+                ? [
+                    {
+                      blockNumber: arbitraryStartBlock - 1n,
+                      logIndex: 0,
+                      stake: 1_000_000n * 10n ** 18n,
+                    },
+                  ]
+                : [],
+            ]),
+          );
+        });
       jest
         .spyOn(v3Calculator, "fetchCumulativeRewardsAtBlock")
         .mockResolvedValue(0n);

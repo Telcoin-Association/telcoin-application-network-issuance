@@ -1,8 +1,11 @@
 import {
   Address,
+  decodeAbiParameters,
   decodeFunctionData,
   getAddress,
+  Hex,
   PublicClient,
+  toEventSelector,
   zeroAddress,
 } from "viem";
 import { ICalculator, UserMetadata, UserRewardEntry } from "./ICalculator";
@@ -10,14 +13,26 @@ import { BaseExecutorRegistry } from "../datasources/ExecutorRegistry";
 import { ChainId, telTokenFor } from "../config";
 import { scaleDecimals } from "../helpers";
 import {
+  FeeTransferSource,
   TokenTransfer,
-  TokenTransferHistory,
   TokenTransferWithCalldata,
 } from "../datasources/TokenTransferHistory";
+import { getLogsInChunks, RawLog } from "../datasources/chunkedLogs";
 import { AmirX } from "../data/amirXs";
 import { StakingModule } from "../data/stakingModules";
-import { AmirXAbi, StakingModuleAbi, TanIssuanceHistoryAbi } from "../abi/abi";
+import {
+  AmirXAbi,
+  LegacyStakingModuleAbi,
+  TanIssuanceHistoryAbi,
+} from "../abi/abi";
 import { TanIssuanceHistory } from "../data/tanIssuanceHistories";
+
+const TRANSFER_TOPIC = toEventSelector(
+  "Transfer(address,address,uint256)",
+);
+const STAKE_CHANGED_TOPIC = toEventSelector(
+  "StakeChanged(address,uint256,uint256)",
+);
 
 /**
  * This class calculates TAN stakers' referrals incentives.
@@ -48,20 +63,23 @@ type OnchainRewardData = {
 };
 
 /**
- * A single entry of an account's sTEL vote history on the StakingModule.
+ * A single entry of an account's stake history on one staking module.
  *
- * `StakingModule` is an `ERC20Votes` token that auto-self-delegates on first receipt, so an
- * account's votes track its staked balance and `votes` is the balance in effect from
- * `blockNumber` onward, until the next checkpoint.
+ * `stake` is the account's stake, in reward-token units, from `blockNumber` onward until the next
+ * entry. Several entries can share a block when the stake moves more than once in it, and `logIndex`
+ * orders them, so the last one in a block is the stake the block closes with. An entry read from
+ * contract state rather than from a log carries `logIndex` -1, which sorts it ahead of that block's
+ * events.
  */
-export type VoteCheckpoint = {
+export type StakeCheckpoint = {
   blockNumber: bigint;
-  votes: bigint;
+  logIndex: number;
+  stake: bigint;
 };
 
 export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> {
   constructor(
-    private readonly _tokenTransferHistories: TokenTransferHistory[],
+    private readonly _tokenTransferHistories: FeeTransferSource[],
     private readonly _stakingModules: StakingModule[],
     private readonly _tanIssuanceHistories: TanIssuanceHistory[],
     private readonly _amirXs: AmirX[],
@@ -74,7 +92,10 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
     // about, while a run covers only the chains its transfer histories cover. Narrow the books to
     // that set so an entry for an unrelated chain neither widens the run nor is mistaken for a
     // misconfiguration.
-    const transfersChains = _tokenTransferHistories.map((db) => db.token.chain);
+    // a chain carries one history per fee token, so collapse the histories to their chains
+    const transfersChains = [
+      ...new Set(_tokenTransferHistories.map((db) => db.token.chain)),
+    ];
     this._stakingModules = _stakingModules.filter((stakingModule) =>
       transfersChains.includes(stakingModule.chain),
     );
@@ -127,17 +148,26 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
 
     const filteredTransfers: TokenTransfer[] = [];
     let executorTxHashToCalldata = new Map<`0x${string}`, `0x${string}`>();
+    // a swap can deliver fees in more than one fee token, so each transaction is fetched once
+    const txCache = new Map<Hex, { from: Address; input: Hex }>();
     for (const history of this._tokenTransferHistories) {
       const client = history.client;
       // search all transfers in TokenTransferHistorys for transfers to AmirX
       for (const transfer of history.transfers) {
         if (amirXs.has(transfer.to)) {
-          const tx = await client.getTransaction({ hash: transfer.txHash });
+          let tx = txCache.get(transfer.txHash);
+          if (tx === undefined) {
+            const fetched = await client.getTransaction({
+              hash: transfer.txHash,
+            });
+            tx = { from: getAddress(fetched.from), input: fetched.input };
+            txCache.set(transfer.txHash, tx);
+          }
 
           // select txs originating from executors and extract tx hash => calldata into map
-          if (executors.has(getAddress(tx.from))) {
-            filteredTransfers.push(transfer);
-            executorTxHashToCalldata.set(tx.hash, tx.input);
+          if (executors.has(tx.from)) {
+            filteredTransfers.push(transfer as TokenTransfer);
+            executorTxHashToCalldata.set(transfer.txHash, tx.input);
           }
         }
       }
@@ -166,14 +196,14 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
     const userFeeTransfers = await this.fetchUserFeeTransfers();
 
     // A settled period always has user fees. Finding none means the inputs are wrong rather than
-    // the week being quiet: the wrong fee token is configured for the chain, the AmirX set is
-    // stale, or the block range is. Left unchecked this publishes an empty reward file with no
-    // error, so refuse to produce a distribution off it.
+    // the week being quiet: a fee token is missing from config.feeTokens, the period's non-TEL fee
+    // valuation is missing, the AmirX set is stale, or the block range is. Left unchecked this
+    // publishes an empty reward file with no error, so refuse to produce a distribution off it.
     if (userFeeTransfers.length === 0) {
       throw new Error(
-        "No user fee transfers found for this period. Check that config.feeToken matches the token " +
-          "AmirX actually collects fees in, that data/amirXs.ts is current, and that the block range " +
-          "is correct.",
+        "No user fee transfers found for this period. Check that config.feeTokens lists every TEL " +
+          "token AmirX receives fees in, that any non-TEL fees have a valuation file, that " +
+          "data/amirXs.ts is current, and that the block range is correct.",
       );
     }
 
@@ -285,14 +315,23 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
   ): Promise<[UserFeeSwap[], Map<Address, OnchainRewardData[]>]> {
     const addressToOnchainRewardDatas = new Map<Address, OnchainRewardData[]>();
 
+    // One pass per chain, not per staking module. A chain can list several modules, and a pass per
+    // module would admit every eligible swap once per module and count its fee that many times.
+    const chains = [
+      ...new Set(this._stakingModules.map((module) => module.chain)),
+    ];
+
     let eligibleUserFeeSwaps: UserFeeSwap[][] = await Promise.all(
-      // map over all chains, delineated by staking modules
-      this._stakingModules.map(async (currentChainStakingModule) => {
-        // parse user and referrer addresses from `defiSwap()` calldata to construct userFee swaps
-        const userFeeSwaps = this.parseToUserFeeSwaps(userFeeTransfers);
+      chains.map(async (currentChain) => {
+        // parse user and referrer addresses from `defiSwap()` calldata to construct userFee swaps,
+        // from this chain's fees only, since eligibility is read against this chain's stake
+        const userFeeSwaps = this.parseToUserFeeSwaps(
+          userFeeTransfers.filter(
+            (transfer) => transfer.token.chain === currentChain,
+          ),
+        );
 
         // fetch the existing client from the TokenTransferHistory
-        const currentChain = currentChainStakingModule.chain;
         const currentChainTransferHistory = this._tokenTransferHistories.find(
           (tokenHistory) => tokenHistory.token.chain === currentChain,
         );
@@ -311,7 +350,7 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
 
         const accountToAverageStake = await this.calculateAvgStakedAmountsPerAccount(
           client,
-          currentChainStakingModule.address,
+          this._stakingModules.filter((module) => module.chain === currentChain),
           Array.from(accountsOfInterest),
           this._startBlocks[currentChain]!,
           this._endBlocks[currentChain]!,
@@ -331,58 +370,95 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
   }
 
   /**
-   * @dev Reads each account's full sTEL vote checkpoint history from the StakingModule and reduces it
-   * to a duration-weighted average stake over `[fromBlock, toBlock]`.
+   * @dev Reads each account's stake history from every staking module on one chain and reduces the
+   * combined stake to a duration-weighted average over `[fromBlock, toBlock]`.
    *
-   * The StakingModule keeps these checkpoints as contract storage, so this reads the same source
-   * `getPastVotes` resolves against rather than replaying logs. That avoids provider log-range
-   * limits entirely, and it means every account is measured the same way whether or not its stake
-   * happened to move during the period.
+   * Each module's history is weighted on its own and the weighted totals are summed before the one
+   * division, so an account that moves its stake from one module to another inside the period
+   * averages exactly as if it had held the combined amount in a single module.
    *
-   * @returns A map of account to its duration-weighted average stake. Accounts that held nothing
-   * across the whole period map to `0n`.
+   * @returns A map of account to its duration-weighted average stake in reward-token units. Accounts
+   * that held nothing across the whole period map to `0n`.
    */
   async calculateAvgStakedAmountsPerAccount(
     client: PublicClient,
-    stakingModule: Address,
+    stakingModules: StakingModule[],
     accounts: Address[],
     fromBlock: bigint,
     toBlock: bigint,
   ): Promise<Map<Address, bigint>> {
-    const accountToAverageStake = new Map<Address, bigint>();
-
-    const histories = await Promise.all(
-      accounts.map((account) =>
-        this.fetchVoteCheckpoints(client, account, stakingModule),
-      ),
+    const totals = new Map<Address, { opening: bigint; weighted: bigint }>(
+      accounts.map((account) => [account, { opening: 0n, weighted: 0n }]),
     );
 
-    accounts.forEach((account, i) => {
+    for (const stakingModule of stakingModules) {
+      const histories = await this.fetchStakeHistories(
+        client,
+        stakingModule,
+        accounts,
+        fromBlock,
+        toBlock,
+      );
+      for (const account of accounts) {
+        const { opening, weighted } = this.weightStake(
+          histories.get(account) ?? [],
+          fromBlock,
+          toBlock,
+        );
+        const total = totals.get(account)!;
+        total.opening += opening;
+        total.weighted += weighted;
+      }
+    }
+
+    const totalBlocks = toBlock - fromBlock;
+    const accountToAverageStake = new Map<Address, bigint>();
+    for (const [account, { opening, weighted }] of totals) {
+      // a single-block period has no duration to weight by, so the opening stake is the answer
       accountToAverageStake.set(
         account,
-        this.durationWeightedStake(histories[i], fromBlock, toBlock),
+        totalBlocks <= 0n ? opening : weighted / totalBlocks,
       );
-    });
+    }
 
     return accountToAverageStake;
   }
 
   /**
-   * @dev Reduces a checkpoint history to the average stake held across `[fromBlock, toBlock]`,
-   * weighting each stake level by the number of blocks it was in effect for.
+   * @dev Reduces a stake history to the average stake held across `[fromBlock, toBlock]`, weighting
+   * each stake level by the number of blocks it was in effect for.
    *
-   * A checkpoint at block `k` with value `v` means the account held `v` from block `k` onward, so
-   * the opening balance is the newest checkpoint at or before `fromBlock`, and checkpoints after
-   * `toBlock` are ignored.
+   * A checkpoint at block `k` with value `v` means the account held `v` from block `k` onward, so the
+   * opening stake is the newest checkpoint at or before `fromBlock`, and checkpoints after `toBlock`
+   * are ignored. Checkpoints sharing a block resolve to the one with the highest `logIndex`.
    */
   durationWeightedStake(
-    checkpoints: VoteCheckpoint[],
+    checkpoints: StakeCheckpoint[],
     fromBlock: bigint,
     toBlock: bigint,
   ): bigint {
+    const { opening, weighted } = this.weightStake(
+      checkpoints,
+      fromBlock,
+      toBlock,
+    );
+    const totalBlocks = toBlock - fromBlock;
+
+    return totalBlocks <= 0n ? opening : weighted / totalBlocks;
+  }
+
+  /**
+   * @returns The stake in effect at `fromBlock` and the sum of stake times blocks held over
+   * `[fromBlock, toBlock]`, the numerator of the duration-weighted average.
+   */
+  private weightStake(
+    checkpoints: StakeCheckpoint[],
+    fromBlock: bigint,
+    toBlock: bigint,
+  ): { opening: bigint; weighted: bigint } {
     const ordered = [...checkpoints].sort((a, b) =>
       a.blockNumber === b.blockNumber
-        ? 0
+        ? a.logIndex - b.logIndex
         : a.blockNumber < b.blockNumber
           ? -1
           : 1,
@@ -392,65 +468,177 @@ export class StakerIncentivesCalculator implements ICalculator<UserRewardEntry> 
     let currentStake = 0n;
     for (const checkpoint of ordered) {
       if (checkpoint.blockNumber > fromBlock) break;
-      currentStake = checkpoint.votes;
+      currentStake = checkpoint.stake;
     }
+    const opening = currentStake;
 
-    const totalBlocks = toBlock - fromBlock;
-    // a single-block period has no duration to weight by, so the opening balance is the answer
-    if (totalBlocks <= 0n) return currentStake;
-
-    let totalWeightedStake = 0n;
+    let weighted = 0n;
     let cursor = fromBlock;
     for (const checkpoint of ordered) {
       if (checkpoint.blockNumber <= fromBlock) continue;
       if (checkpoint.blockNumber > toBlock) break;
 
-      totalWeightedStake += currentStake * (checkpoint.blockNumber - cursor);
-      currentStake = checkpoint.votes;
+      weighted += currentStake * (checkpoint.blockNumber - cursor);
+      currentStake = checkpoint.stake;
       cursor = checkpoint.blockNumber;
     }
-    totalWeightedStake += currentStake * (toBlock - cursor);
+    if (toBlock > cursor) weighted += currentStake * (toBlock - cursor);
 
-    return totalWeightedStake / totalBlocks;
+    return { opening, weighted };
   }
 
   /**
-   * @dev Reads every sTEL vote checkpoint recorded for `account`.
+   * @dev Reads the stake history of each of `accounts` on one staking module, covering at least
+   * `[fromBlock, toBlock]`, in reward-token units.
    *
-   * `numCheckpoints` and `checkpoints` are the standard `ERC20Votes` accessors. The client batches
-   * concurrent reads into multicalls, so the per-entry reads collapse into a small number of
-   * requests.
+   * A failed read must not be reported as "no stake". That would silently drop the account's reward
+   * cap to zero and pay it nothing, so every read error propagates and aborts the period.
    */
-  async fetchVoteCheckpoints(
+  async fetchStakeHistories(
     client: PublicClient,
-    account: Address,
-    stakingModule: Address,
-  ): Promise<VoteCheckpoint[]> {
-    // A failed read must not be reported as "no stake". That would silently drop the account's
-    // reward cap to zero and pay it nothing, so let the error abort the period instead.
-    const numCheckpoints = await client.readContract({
-      address: stakingModule,
-      abi: StakingModuleAbi,
-      functionName: "numCheckpoints",
-      args: [account],
-    });
+    stakingModule: StakingModule,
+    accounts: Address[],
+    fromBlock: bigint,
+    toBlock: bigint,
+  ): Promise<Map<Address, StakeCheckpoint[]>> {
+    const rewardDecimals = telTokenFor(stakingModule.chain).decimals;
+    const toRewardUnits = (stake: bigint) =>
+      scaleDecimals(stake, stakingModule.decimals, rewardDecimals);
 
-    const positions = Array.from({ length: Number(numCheckpoints) }, (_, i) => i);
-    const checkpoints = await Promise.all(
-      positions.map((pos) =>
+    if (stakingModule.kind === "sTEL") {
+      const logs = await getLogsInChunks(
+        client,
+        { address: stakingModule.address, topics: [TRANSFER_TOPIC] },
+        stakingModule.deployBlock,
+        toBlock,
+        { chunkSize: 500_000n },
+      );
+
+      return this.balanceHistoriesFromTransfers(logs, accounts, toRewardUnits);
+    }
+
+    return await this.fetchLegacyStakeHistories(
+      client,
+      stakingModule,
+      accounts,
+      fromBlock,
+      toBlock,
+      toRewardUnits,
+    );
+  }
+
+  /**
+   * @dev Rebuilds each account's token balance from the token's complete `Transfer` log, which must
+   * start at the token's deployment so that every balance starts from zero.
+   *
+   * A mint has `from` zero and a burn has `to` zero, so staking, withdrawing and plain transfers all
+   * move the balance the same way. Logs are applied in `(blockNumber, logIndex)` order.
+   */
+  balanceHistoriesFromTransfers(
+    logs: RawLog[],
+    accounts: Address[],
+    toRewardUnits: (amount: bigint) => bigint = (amount) => amount,
+  ): Map<Address, StakeCheckpoint[]> {
+    const tracked = new Set(accounts);
+    const balances = new Map<Address, bigint>();
+    const histories = new Map<Address, StakeCheckpoint[]>(
+      accounts.map((account) => [account, []]),
+    );
+
+    const ordered = [...logs].sort((a, b) =>
+      a.blockNumber === b.blockNumber
+        ? a.logIndex - b.logIndex
+        : a.blockNumber < b.blockNumber
+          ? -1
+          : 1,
+    );
+    for (const log of ordered) {
+      if (log.topics[0] !== TRANSFER_TOPIC || log.topics.length < 3) continue;
+      const from = getAddress(`0x${log.topics[1]!.slice(26)}`);
+      const to = getAddress(`0x${log.topics[2]!.slice(26)}`);
+      const value = BigInt(log.data);
+
+      for (const [account, delta] of [
+        [from, -value],
+        [to, value],
+      ] as const) {
+        if (!tracked.has(account)) continue;
+        const balance = (balances.get(account) ?? 0n) + delta;
+        balances.set(account, balance);
+        histories.get(account)!.push({
+          blockNumber: log.blockNumber,
+          logIndex: log.logIndex,
+          stake: toRewardUnits(balance),
+        });
+      }
+    }
+
+    return histories;
+  }
+
+  /**
+   * @dev Reads V2 stake: `stakedByAt` at `fromBlock` gives the stake the period opens with, and each
+   * `StakeChanged` event after it gives the account's new stake from that block on.
+   *
+   * `stakedByAt(account, block)` returns the stake as of the end of `block`, so it already reflects
+   * every event in `fromBlock` itself and the event scan starts one block later.
+   */
+  async fetchLegacyStakeHistories(
+    client: PublicClient,
+    stakingModule: StakingModule,
+    accounts: Address[],
+    fromBlock: bigint,
+    toBlock: bigint,
+    toRewardUnits: (amount: bigint) => bigint,
+  ): Promise<Map<Address, StakeCheckpoint[]>> {
+    const openings = await Promise.all(
+      accounts.map((account) =>
         client.readContract({
-          address: stakingModule,
-          abi: StakingModuleAbi,
-          functionName: "checkpoints",
-          args: [account, pos],
+          address: stakingModule.address,
+          abi: LegacyStakingModuleAbi,
+          functionName: "stakedByAt",
+          args: [account, fromBlock],
         }),
       ),
     );
 
-    return checkpoints.map((checkpoint) => ({
-      blockNumber: BigInt(checkpoint._key),
-      votes: BigInt(checkpoint._value),
-    }));
+    const histories = new Map<Address, StakeCheckpoint[]>(
+      accounts.map((account, i) => [
+        account,
+        [
+          {
+            blockNumber: fromBlock,
+            logIndex: -1,
+            stake: toRewardUnits(openings[i]!),
+          },
+        ],
+      ]),
+    );
+
+    const logs = await getLogsInChunks(
+      client,
+      { address: stakingModule.address, topics: [STAKE_CHANGED_TOPIC] },
+      fromBlock + 1n,
+      toBlock,
+      { chunkSize: 500_000n },
+    );
+    for (const log of logs) {
+      const account = getAddress(`0x${log.topics[1]!.slice(26)}`);
+      const history = histories.get(account);
+      if (history === undefined) continue;
+
+      const [, newStake] = decodeAbiParameters(
+        [{ type: "uint256" }, { type: "uint256" }],
+        log.data,
+      );
+      history.push({
+        blockNumber: log.blockNumber,
+        logIndex: log.logIndex,
+        stake: toRewardUnits(newStake),
+      });
+    }
+
+    return histories;
   }
 
   /**
