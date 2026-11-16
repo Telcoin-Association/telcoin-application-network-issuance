@@ -557,9 +557,9 @@ async function writeChunks(entries: Array<[Address, bigint]>, manifest: Manifest
     `\nPropose each chunk with TANIssuanceSafeOps.backfillChunk, which reads atBlock from the manifest\n` +
       `  atBlock: ${manifest.atBlock}\n` +
       `  source : ${manifest.source}\n` +
-      `Chunks are order independent and safe to retry. Send nothing else to the history until every\n` +
-      `chunk has landed: any settlement that credits a non-zero amount seals the backfill for good.\n` +
-      `Then run --verify --new-history <address>, and only once it passes, sealBackfill().`,
+      `Chunks are order independent and safe to retry. The history refuses every crediting settlement\n` +
+      `until the backfill is sealed, so land every chunk, run --verify --new-history <address>, and only\n` +
+      `once it passes, propose sealBackfill(). A sealed seed is final.`,
   );
 }
 

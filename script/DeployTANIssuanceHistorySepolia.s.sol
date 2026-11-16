@@ -23,6 +23,10 @@ import { MockAmirX } from "../test/mocks/MockImplementations.sol";
 /// the deployer controls it, so the deploy itself does not need to go through the multisig.
 /// Everything the owner can do afterwards is proposed through `script/safe/TANIssuanceSafeOps.s.sol`.
 ///
+/// Sepolia has no predecessor history, so the seal is the Safe's first action on the new history:
+/// the deployer holds no privilege to send it, and the history refuses any crediting settlement until
+/// it has executed.
+///
 /// Usage:
 ///   FOUNDRY_PROFILE=cancun forge script script/DeployTANIssuanceHistorySepolia.s.sol \
 ///     --rpc-url $ETH_SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast -vvvv
@@ -95,9 +99,10 @@ contract DeployTANIssuanceHistorySepolia is Script {
         console2.log("StakingModule:     ", stakingModule);
         console2.log("owner (Safe):      ", owner);
         console2.log("");
-        console2.log("Settlement stays blocked until the plugin's increaser points at the new history.");
-        console2.log("Propose that from the Safe %s with:", deployments.pluginOwner);
-        console2.log("  forge script script/safe/TANIssuanceSafeOps.s.sol --sig 'setIncreaser()'");
+        console2.log("Next, from the Safe %s through script/safe/TANIssuanceSafeOps.s.sol:", owner);
+        console2.log("  1. sealBackfill()   no predecessor, so there is nothing to carry over");
+        console2.log("  2. setIncreaser()   from the plugin owner Safe %s", deployments.pluginOwner);
+        console2.log("Crediting settlement reverts with BackfillNotSealed until step 1 has executed.");
     }
 
     function _toHex(address addr) internal pure returns (string memory) {

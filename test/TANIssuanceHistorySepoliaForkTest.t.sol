@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT or Apache-2.0
 pragma solidity ^0.8.26;
 
-import { Test, console2 } from "forge-std/Test.sol";
+import { Test, Vm, console2 } from "forge-std/Test.sol";
 import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import { SepoliaDeployments } from "../deployments/SepoliaDeployments.sol";
 import { TANIssuanceHistory } from "../src/issuance/TANIssuanceHistory.sol";
@@ -17,23 +17,14 @@ interface ISimplePluginAdmin {
 }
 
 /// @dev The parts of the live V3 `StakingModule` this rehearsal exercises. The module is itself the
-/// sTEL ERC20, so stake history is read from its `ERC20Votes` checkpoints.
+/// sTEL ERC20, so an account's stake is its sTEL balance, rebuilt off-chain from the `Transfer` log.
 interface IStakingModuleV3 {
-    struct Checkpoint208 {
-        uint48 _key;
-        uint208 _value;
-    }
-
     function stake(uint256 amount) external;
     function claimFromIndividualPlugin(address plugin, bytes calldata auxData) external returns (uint256);
     function isPlugin(address p) external view returns (bool);
     function pluginCount() external view returns (uint256);
     function tel() external view returns (address);
     function balanceOf(address account) external view returns (uint256);
-    function numCheckpoints(address account) external view returns (uint32);
-    function checkpoints(address account, uint32 pos) external view returns (Checkpoint208 memory);
-    function getPastVotes(address account, uint256 blockNumber) external view returns (uint256);
-    function clock() external view returns (uint48);
 }
 
 /**
@@ -43,8 +34,8 @@ interface IStakingModuleV3 {
  * settle freely, so it is where the V3 settlement path is driven end to end against real bytecode,
  * claims included. Every assertion here therefore covers something the unit tests structurally cannot: that the plugin's
  * real `rewardToken()` wiring satisfies the constructor, that the real batch entry point accepts what
- * we encode, that the real module pays the credit back out, and that the real vote checkpoints carry
- * the stake history the off-chain calculator reads.
+ * we encode, that the real module pays the credit back out, and that the real module's sTEL balance,
+ * the stake the off-chain calculator reads, moves with every stake.
  *
  * The settlement block domain is chain-local. `increaseClaimableByBatch` and
  * `backfillCumulativeRewards` both bound their block argument by `block.number`, so a history
@@ -192,6 +183,7 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
         uint256 bobReward = 8 * TEL;
         uint256 total = aliceReward + bobReward;
 
+        _seal();
         _fundHistory(total);
 
         uint256 pluginBalBefore = tel.balanceOf(address(plugin));
@@ -216,15 +208,27 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
         assertEq(tel.allowance(address(history), address(plugin)), 0);
     }
 
-    /// @dev Backfill skips accounts that already carry history, so a backfill landing after a
-    /// settlement would silently drop everyone settled in between. Settlement closes that door.
-    function testForkSettlementSealsBackfill() public {
+    /// @dev A credit layered on an unfinished seed set would leave the missing seeds unrecoverable, so
+    /// the live plugin is only ever credited once the backfill has been sealed explicitly.
+    function testForkCreditingSettlementWaitsForSeal() public {
         _fundHistory(20 * TEL);
+        uint256 totalClaimableBefore = plugin.totalClaimable();
+
+        TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
+        rewards[0] = TANIssuanceHistory.IssuanceReward({ account: alice, amount: 12 * TEL });
+        rewards[1] = TANIssuanceHistory.IssuanceReward({ account: bob, amount: 8 * TEL });
+
+        vm.prank(owner);
+        vm.expectRevert(TANIssuanceHistory.BackfillNotSealed.selector);
+        history.increaseClaimableByBatch(rewards, block.number);
+
         assertFalse(history.backfillSealed());
+        assertEq(plugin.totalClaimable(), totalClaimableBefore);
+        assertEq(tel.balanceOf(address(history)), 20 * TEL);
 
+        _seal();
         _settle(12 * TEL, 8 * TEL);
-
-        assertTrue(history.backfillSealed());
+        assertEq(plugin.totalClaimable() - totalClaimableBefore, 20 * TEL);
 
         (address[] memory accounts, uint256[] memory amounts) = _threeAccounts(1 * TEL, 0, 0);
         vm.prank(owner);
@@ -250,6 +254,7 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
     /// @dev Settling a period as several chunks that all carry the same `endBlock` is the shape the
     /// Safe flow uses, and each chunk must accumulate rather than replace.
     function testForkChunkedSettlementAccumulates() public {
+        _seal();
         _fundHistory(20 * TEL);
         uint256 endBlock = block.number;
 
@@ -278,6 +283,7 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
         (address[] memory accounts, uint256[] memory amounts) = _threeAccounts(100 * TEL, 250 * TEL, 0);
         vm.prank(owner);
         history.backfillCumulativeRewards(accounts, amounts, block.number);
+        _seal();
         // a crediting settlement has to end after the backfill block
         vm.roll(block.number + 1);
 
@@ -302,42 +308,38 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
      * Stake history the off-chain calculator reads
      */
 
-    /// @dev The staker calculator derives each account's reward cap from the module's vote
-    /// checkpoints rather than from events, because V3 removed `StakeChanged` and `stakedByAt`. This
-    /// pins the shape and the block-number keying that reader depends on against real bytecode.
-    function testForkVoteCheckpointsTrackStake() public {
-        assertEq(stakingModule.clock(), uint48(block.number));
-        assertEq(stakingModule.numCheckpoints(alice), 0);
-
+    /// @dev The staker calculator measures stake as each account's sTEL balance, rebuilt from the
+    /// module's `Transfer` log since deployment. This pins, against real bytecode, that every stake
+    /// mints sTEL to the staker through a `Transfer` from the zero address for exactly the amount
+    /// staked, so replaying the log lands on `balanceOf`.
+    function testForkStakeMintsSTelThroughTransferLog() public {
         uint256 firstStake = 40 * TEL;
         uint256 secondStake = 60 * TEL;
+        uint256 balanceBefore = stakingModule.balanceOf(alice);
+        bytes32 transferTopic = keccak256("Transfer(address,address,uint256)");
 
+        vm.recordLogs();
         _stake(alice, firstStake);
-        uint256 firstBlock = block.number;
-
         vm.roll(block.number + 100);
-
         _stake(alice, secondStake);
-        uint256 secondBlock = block.number;
+        Vm.Log[] memory logs = vm.getRecordedLogs();
 
-        assertEq(stakingModule.numCheckpoints(alice), 2);
+        uint256 minted;
+        uint256 mints;
+        for (uint256 i; i < logs.length; i++) {
+            Vm.Log memory entry = logs[i];
+            if (entry.emitter != address(stakingModule) || entry.topics.length != 3) continue;
+            if (entry.topics[0] != transferTopic) continue;
+            if (address(uint160(uint256(entry.topics[2]))) != alice) continue;
 
-        IStakingModuleV3.Checkpoint208 memory first = stakingModule.checkpoints(alice, 0);
-        IStakingModuleV3.Checkpoint208 memory second = stakingModule.checkpoints(alice, 1);
+            assertEq(address(uint160(uint256(entry.topics[1]))), address(0), "stake mints from zero");
+            minted += abi.decode(entry.data, (uint256));
+            mints++;
+        }
 
-        // keys are block numbers because the module leaves `clock()` at its default
-        assertEq(first._key, uint48(firstBlock));
-        assertEq(first._value, uint208(firstStake));
-        assertEq(second._key, uint48(secondBlock));
-        assertEq(second._value, uint208(firstStake + secondStake));
-
-        // sTEL balance and votes agree because staking self-delegates on receipt
-        assertEq(stakingModule.balanceOf(alice), firstStake + secondStake);
-
-        vm.roll(block.number + 1);
-        assertEq(stakingModule.getPastVotes(alice, firstBlock), firstStake);
-        assertEq(stakingModule.getPastVotes(alice, secondBlock), firstStake + secondStake);
-        assertEq(stakingModule.getPastVotes(alice, firstBlock - 1), 0);
+        assertEq(mints, 2);
+        assertEq(minted, firstStake + secondStake);
+        assertEq(stakingModule.balanceOf(alice), balanceBefore + minted);
     }
 
     /**
@@ -363,6 +365,13 @@ contract TANIssuanceHistorySepoliaForkTest is Test {
     /// first. On Sepolia that is a plain TEL transfer from the TAN Safe.
     function _fundHistory(uint256 amount) internal {
         deal(address(tel), address(history), amount);
+    }
+
+    /// @dev Crediting settlement is refused until the backfill is sealed, which on a chain with no
+    /// predecessor is the owner's first action after deploy.
+    function _seal() internal {
+        vm.prank(owner);
+        history.sealBackfill();
     }
 
     function _settle(uint256 aliceReward, uint256 bobReward) internal {

@@ -21,7 +21,9 @@ import { ISimplePlugin } from "../interfaces/ISimplePlugin.sol";
  *
  * @dev Lifecycle on a chain with a predecessor: deploy, become the plugin's increaser, seed carried-over
  * history with `backfillCumulativeRewards`, verify it, then `sealBackfill`. Settlement credits rewards
- * from the first block after the backfill onward.
+ * from the first block after the backfill onward. A chain with no predecessor calls `sealBackfill` once
+ * straight after deploy. No settlement credits anyone until the backfill is sealed, so a payout can never
+ * land on top of a seed set that is still incomplete.
  */
 contract TANIssuanceHistory is Ownable2Step {
     using Checkpoints for Checkpoints.Trace224;
@@ -35,6 +37,7 @@ contract TANIssuanceHistory is Ownable2Step {
     error IncreaseClaimableByBatchFailed();
     error UnexpectedNative();
     error BackfillIsSealed();
+    error BackfillNotSealed();
     error BackfillLengthMismatch(uint256 accountsLength, uint256 amountsLength);
     error BackfillBlockMismatch(uint256 backfillBlock, uint256 atBlock);
     error ChunkAlreadySettled(bytes32 chunkId);
@@ -64,8 +67,8 @@ contract TANIssuanceHistory is Ownable2Step {
 
     uint256 public lastSettlementBlock;
 
-    /// @notice Once true, `backfillCumulativeRewards` is permanently disabled
-    /// @dev Set by `sealBackfill`, and automatically by the first settlement that credits a non-zero amount
+    /// @notice Once true, `backfillCumulativeRewards` is permanently disabled and crediting settlement is open
+    /// @dev Set only by `sealBackfill`. A settlement that credits a non-zero amount reverts until then.
     bool public backfillSealed;
 
     /// @notice The block every backfilled checkpoint is keyed at, or zero if nothing has been backfilled
@@ -169,8 +172,9 @@ contract TANIssuanceHistory is Ownable2Step {
      * `lastSettlementBlock` so that one period can be settled as several chunked transactions that all
      * carry the same end block. Zero-amount rows are skipped, mirroring the plugin.
      *
-     * A settlement that credits anything must end after `backfillBlock`, is rejected if the identical
-     * chunk was already applied, and seals the backfill.
+     * A settlement that credits anything requires a sealed backfill, must end after `backfillBlock`, and
+     * is rejected if the identical chunk was already applied. A settlement that credits nothing writes no
+     * checkpoint, so it is accepted before the seal as well and leaves the backfill open.
      *
      * @param rewards Recipients and amounts, in the reward token's own decimals
      * @param endBlock Last block of the period being settled
@@ -205,6 +209,11 @@ contract TANIssuanceHistory is Ownable2Step {
         // so skip the plugin entirely rather than funding and calling into it
         if (totalAmount == 0) return;
 
+        // Unsealed, every checkpoint on this contract is a backfill seed, which is what lets the backfill
+        // restate a seed safely. A credit layered on an unfinished seed set would make the missing seeds
+        // unrecoverable, so crediting waits for an explicit seal.
+        if (!backfillSealed) revert BackfillNotSealed();
+
         // a credit keyed at the backfill block would merge into the seeded checkpoint, hiding the seed
         // from a read at `backfillBlock - 1`
         if (endBlock <= backfillBlock) revert InvalidBlock(endBlock);
@@ -212,14 +221,6 @@ contract TANIssuanceHistory is Ownable2Step {
         bytes32 chunkId = keccak256(abi.encode(rewards, endBlock));
         if (settledChunks[chunkId]) revert ChunkAlreadySettled(chunkId);
         settledChunks[chunkId] = true;
-
-        // Unsealed, every checkpoint on this contract is a backfill seed, which is what lets the backfill
-        // restate a seed safely. A credit breaks that, so the first one closes the backfill for good.
-        if (!backfillSealed) {
-            backfillSealed = true;
-
-            emit BackfillSealed();
-        }
 
         // cache plugin in memory; either rail moves exactly `totalAmount` out of this contract
         ISimplePlugin plugin = tanIssuancePlugin;
@@ -255,10 +256,10 @@ contract TANIssuanceHistory is Ownable2Step {
 
     /**
      * @notice Sets carried-over reward history for accounts that accrued TAN rewards under a predecessor
-     * @dev Owner-only, and disabled for good by `sealBackfill` or by the first settlement that credits a
-     * non-zero amount. Until then every checkpoint on this contract is a seed written here, so a call sets
-     * each account's seed to the given value: repeating a chunk is a no-op, and restating an account
-     * corrects it. Verify every seed against the predecessor before sealing, since a sealed seed is final.
+     * @dev Owner-only, and disabled for good by `sealBackfill`. Crediting settlement is refused until the
+     * seal, so every checkpoint on this contract is a seed written here, and a call sets each account's
+     * seed to the given value: repeating a chunk is a no-op, and restating an account corrects it. Verify
+     * every seed against the predecessor before sealing, since a sealed seed is final.
      *
      * The first call fixes `backfillBlock` to `atBlock` and moves `lastSettlementBlock` to it; every later
      * call must pass the same `atBlock`. `cumulativeRewardsAtBlock` therefore reports zero for any block
@@ -312,8 +313,9 @@ contract TANIssuanceHistory is Ownable2Step {
         }
     }
 
-    /// @notice Permanently closes the backfill path
-    /// @dev One-way. Call once every seed has been verified against its source.
+    /// @notice Permanently closes the backfill path and opens crediting settlement
+    /// @dev One-way, and a no-op once sealed. On a chain with a predecessor, call it once every seed has
+    /// been verified against its source. On a chain with no predecessor, call it straight after deploy.
     function sealBackfill() external onlyOwner {
         if (backfillSealed) return;
         backfillSealed = true;

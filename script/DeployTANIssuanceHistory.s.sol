@@ -17,6 +17,10 @@ import { ISimplePlugin } from "../src/interfaces/ISimplePlugin.sol";
 /// because `Ownable(owner_)` takes the owner as a constructor argument. Wiring it in as the plugin's
 /// increaser is a separate proposal from the plugin owner Safe; see `docs/TAN_V3_CUTOVER.md`.
 ///
+/// Polygon has a predecessor history, so the deploy leaves the backfill open. The TAN Safe lands every
+/// backfill chunk, verifies them, and only then seals; the history refuses any crediting settlement
+/// before the seal.
+///
 /// Usage:
 ///   FOUNDRY_PROFILE=cancun forge script script/DeployTANIssuanceHistory.s.sol \
 ///     --rpc-url $POLYGON_RPC_URL --private-key $PRIVATE_KEY --broadcast --verify -vvvv
@@ -83,8 +87,10 @@ contract DeployTANIssuanceHistory is Script {
         console2.log("TANIssuanceHistory:", address(tanIssuanceHistory));
         console2.log("owner (TAN Safe):  ", owner);
         console2.log("");
-        console2.log("Settlement stays blocked until the plugin's increaser points at the new history.");
-        console2.log("Propose that from the plugin owner Safe %s with:", deployments.pluginOwner);
-        console2.log("  forge script script/safe/TANIssuanceSafeOps.s.sol --sig 'setIncreaser()'");
+        console2.log("Next, through script/safe/TANIssuanceSafeOps.s.sol, in this order:");
+        console2.log("  1. setIncreaser()             from the plugin owner Safe %s", deployments.pluginOwner);
+        console2.log("  2. backfillChunk(<chunk>)     from the TAN Safe, once per chunk in the manifest");
+        console2.log("  3. verify the seeds against the predecessor, then sealBackfill() from the TAN Safe");
+        console2.log("Crediting settlement reverts with BackfillNotSealed until step 3 has executed.");
     }
 }

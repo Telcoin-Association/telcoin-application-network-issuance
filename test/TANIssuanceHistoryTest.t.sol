@@ -43,8 +43,16 @@ contract TANIssuanceHistoryTest is Test {
         tel.mint(address(tanIssuanceHistory), 1e30);
     }
 
+    /// @dev Models a chain with no predecessor, which seals straight after deploy. Crediting settlement
+    /// reverts on an unsealed history, so every test that credits without a backfill starts sealed.
+    modifier whenSealed() {
+        vm.prank(owner);
+        tanIssuanceHistory.sealBackfill();
+        _;
+    }
+
     /// @dev Settles batches of fuzzed size against the mock plugin and checks every account's history
-    function testFuzz_increaseClaimableByBatch(uint16 numUsers) public {
+    function testFuzz_increaseClaimableByBatch(uint16 numUsers) public whenSealed {
         // settlement is proposed in 300-recipient chunks, and a batch far beyond a few thousand would not
         // fit in a block, so the bound covers several times the production chunk without exhausting the
         // test gas limit
@@ -68,7 +76,7 @@ contract TANIssuanceHistoryTest is Test {
         assertEq(tanIssuanceHistory.lastSettlementBlock(), someBlock);
     }
 
-    function testIncreaseClaimableByBatchWhenDeactivated() public {
+    function testIncreaseClaimableByBatchWhenDeactivated() public whenSealed {
         // Mock the plugin to return deactivated
         MockPlugin(address(mockPlugin)).setDeactivated(true);
 
@@ -81,7 +89,7 @@ contract TANIssuanceHistoryTest is Test {
         tanIssuanceHistory.increaseClaimableByBatch(rewards, block.number);
     }
 
-    function testCumulativeRewardsAtBlock() public {
+    function testCumulativeRewardsAtBlock() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 100);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user2, 200);
@@ -107,7 +115,7 @@ contract TANIssuanceHistoryTest is Test {
         }
     }
 
-    function testIntegrationTANIssuanceHistory() public {
+    function testIntegrationTANIssuanceHistory() public whenSealed {
         // first stake for incentive eligibility
         uint256 userFeeVolume = 100;
         vm.prank(user);
@@ -209,7 +217,7 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev One period may be settled as several transactions sharing an end block.
-    function testChunkedDistributionSameEndBlock() public {
+    function testChunkedDistributionSameEndBlock() public whenSealed {
         uint256 endBlock = block.number;
 
         TANIssuanceHistory.IssuanceReward[] memory chunkOne = new TANIssuanceHistory.IssuanceReward[](1);
@@ -228,7 +236,7 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev A repeated account accumulates on both this contract and the plugin.
-    function testDuplicateAccountInSameBatch() public {
+    function testDuplicateAccountInSameBatch() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 100);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user1, 250);
@@ -241,7 +249,7 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev A zero-amount row is credited nowhere but must not abort the surrounding batch.
-    function testZeroAmountRowIsSkippedByPlugin() public {
+    function testZeroAmountRowIsSkippedByPlugin() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 0);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user2, 200);
@@ -255,7 +263,7 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev Exactly the settled total is pulled, leaving no standing allowance behind.
-    function testSettlementPullsExactTotalAndClearsAllowance() public {
+    function testSettlementPullsExactTotalAndClearsAllowance() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 100);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user2, 200);
@@ -294,6 +302,8 @@ contract TANIssuanceHistoryTest is Test {
 
     function testNativeSettlementForwardsValueToPlugin() public {
         (TANIssuanceHistory nativeHistory, MockPlugin nativePlugin) = _deployNative();
+        vm.prank(owner);
+        nativeHistory.sealBackfill();
 
         // the Safe funds the history contract ahead of settlement, exactly as it does for ERC20
         vm.deal(address(nativeHistory), 1 ether);
@@ -428,25 +438,73 @@ contract TANIssuanceHistoryTest is Test {
         assertEq(tanIssuanceHistory.backfillBlock(), atBlock);
     }
 
-    /// @dev Settling creates history, and the backfill skips accounts that already carry history. A
-    /// backfill running afterwards would silently drop everyone settled in between, so the first
-    /// settlement closes the path rather than leaving that trap open.
-    function testSettlementSealsBackfill() public {
+    /// @dev A credit layered on an unfinished seed set would leave every missing seed unrecoverable, so
+    /// crediting settlement waits for the explicit seal, and the seal is the only thing that closes the
+    /// backfill.
+    function testCreditingSettlementRevertsUntilSealed() public {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](1);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 42);
 
         vm.startPrank(owner);
         assertFalse(tanIssuanceHistory.backfillSealed());
 
-        vm.expectEmit(false, false, false, false);
-        emit TANIssuanceHistory.BackfillSealed();
+        vm.expectRevert(TANIssuanceHistory.BackfillNotSealed.selector);
         tanIssuanceHistory.increaseClaimableByBatch(rewards, block.number);
-        assertTrue(tanIssuanceHistory.backfillSealed());
+
+        // the refused credit left no trace and did not close the backfill
+        assertFalse(tanIssuanceHistory.backfillSealed());
+        assertEq(tanIssuanceHistory.lastSettlementBlock(), 0);
+        assertEq(tanIssuanceHistory.cumulativeRewards(user1), 0);
+        assertFalse(tanIssuanceHistory.settledChunks(keccak256(abi.encode(rewards, block.number))));
+
+        vm.expectEmit(address(tanIssuanceHistory));
+        emit TANIssuanceHistory.BackfillSealed();
+        tanIssuanceHistory.sealBackfill();
+
+        tanIssuanceHistory.increaseClaimableByBatch(rewards, block.number);
+        assertEq(tanIssuanceHistory.cumulativeRewards(user1), 42);
 
         (address[] memory accounts, uint256[] memory amounts) = _pair(user2, 1000, referrer, 2500);
         vm.expectRevert(abi.encodeWithSelector(TANIssuanceHistory.BackfillIsSealed.selector));
         tanIssuanceHistory.backfillCumulativeRewards(accounts, amounts, block.number);
         vm.stopPrank();
+    }
+
+    /// @dev A payout queued at a Safe nonce between two backfill chunks executes in nonce order. It must
+    /// fail on its own rather than close the backfill, so the chunks after it still land and every
+    /// account is seeded before anyone is credited.
+    function testPayoutQueuedMidBackfillLeavesBackfillOpen() public {
+        uint256 atBlock = block.number + 10;
+        vm.roll(atBlock + 10);
+
+        (address[] memory firstAccounts, uint256[] memory firstSeeds) = _pair(user1, 1000, user2, 2500);
+        (address[] memory secondAccounts, uint256[] memory secondSeeds) = _pair(referrer, 4000, user, 300);
+
+        TANIssuanceHistory.IssuanceReward[] memory payout = new TANIssuanceHistory.IssuanceReward[](2);
+        payout[0] = TANIssuanceHistory.IssuanceReward(user1, 50);
+        payout[1] = TANIssuanceHistory.IssuanceReward(referrer, 70);
+
+        vm.startPrank(owner);
+        tanIssuanceHistory.backfillCumulativeRewards(firstAccounts, firstSeeds, atBlock);
+
+        vm.expectRevert(TANIssuanceHistory.BackfillNotSealed.selector);
+        tanIssuanceHistory.increaseClaimableByBatch(payout, block.number);
+
+        // the remaining chunk still lands at the same key
+        tanIssuanceHistory.backfillCumulativeRewards(secondAccounts, secondSeeds, atBlock);
+        assertEq(tanIssuanceHistory.cumulativeRewardsAtBlock(referrer, atBlock), 4000);
+
+        tanIssuanceHistory.sealBackfill();
+        tanIssuanceHistory.increaseClaimableByBatch(payout, block.number);
+        vm.stopPrank();
+
+        // the credit accumulates on top of the full seed, for accounts from either chunk
+        assertEq(tanIssuanceHistory.cumulativeRewards(user1), 1050);
+        assertEq(tanIssuanceHistory.cumulativeRewards(referrer), 4070);
+        assertEq(tanIssuanceHistory.cumulativeRewardsAtBlock(referrer, atBlock), 4000);
+        assertEq(tanIssuanceHistory.cumulativeRewards(user), 300);
+        assertEq(MockPlugin(address(mockPlugin)).claimable(referrer), 70);
+        assertEq(MockPlugin(address(mockPlugin)).totalClaimable(), 120);
     }
 
     /// @dev A gap-closing empty batch credits nobody, so it leaves the backfill open.
@@ -624,6 +682,7 @@ contract TANIssuanceHistoryTest is Test {
 
         vm.startPrank(owner);
         tanIssuanceHistory.backfillCumulativeRewards(accounts, amounts, atBlock);
+        tanIssuanceHistory.sealBackfill();
 
         vm.expectRevert(abi.encodeWithSelector(TANIssuanceHistory.InvalidBlock.selector, atBlock));
         tanIssuanceHistory.increaseClaimableByBatch(rewards, atBlock);
@@ -639,7 +698,7 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev Re-executing an identical chunk would credit both ledgers twice, so it is refused.
-    function testReplayedChunkReverts() public {
+    function testReplayedChunkReverts() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 100);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user2, 200);
@@ -680,7 +739,7 @@ contract TANIssuanceHistoryTest is Test {
         vm.stopPrank();
     }
 
-    function testSettlementEmitsSettled() public {
+    function testSettlementEmitsSettled() public whenSealed {
         TANIssuanceHistory.IssuanceReward[] memory rewards = new TANIssuanceHistory.IssuanceReward[](2);
         rewards[0] = TANIssuanceHistory.IssuanceReward(user1, 100);
         rewards[1] = TANIssuanceHistory.IssuanceReward(user2, 0);
@@ -775,7 +834,8 @@ contract TANIssuanceHistoryTest is Test {
     }
 
     /// @dev The cap the offchain calculator applies: stake held over the period, less rewards
-    /// already issued to that account.
+    /// already issued to that account. The mock module delegates every holder to itself, so its past
+    /// votes are the account's past sTEL balance, which is the stake the calculator reads.
     function _rewardCap(address account) private view returns (uint256) {
         uint256 queryBlock = block.number - 1;
 

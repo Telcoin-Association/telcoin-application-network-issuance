@@ -117,6 +117,9 @@ contract TANIssuanceHistoryPolygonV3ForkTest is Test {
         uint256 totalClaimableBefore = plugin.totalClaimable();
 
         vm.prank(tanSafe);
+        history.sealBackfill();
+
+        vm.prank(tanSafe);
         uint256 gasBefore = gasleft();
         history.increaseClaimableByBatch(rewards, block.number);
         uint256 gasUsed = gasBefore - gasleft();
@@ -136,9 +139,10 @@ contract TANIssuanceHistoryPolygonV3ForkTest is Test {
      * Cutover sequence
      */
 
-    /// @dev Backfill, then settle the first V3 period one block past the backfill key, as the cutover
-    /// runbook does. Carried-over history and the new credit accumulate onto one checkpoint series, and
-    /// a read one block before the first credit still sees the seed.
+    /// @dev Backfill, seal, then settle the first V3 period one block past the backfill key, as the cutover
+    /// runbook does. A payout attempted before the seal is refused without touching the live plugin.
+    /// Carried-over history and the new credit accumulate onto one checkpoint series, and a read one block
+    /// before the first credit still sees the seed.
     function testForkBackfillThenFirstPeriod() public {
         (address[] memory accounts, uint256[] memory seeds) = _accounts(3, 100);
         uint256 atBlock = block.number;
@@ -146,17 +150,25 @@ contract TANIssuanceHistoryPolygonV3ForkTest is Test {
         vm.prank(tanSafe);
         history.backfillCumulativeRewards(accounts, seeds, atBlock);
 
-        // a credit keyed at the backfill block would hide the seed, so it is refused against the live plugin too
         uint256[] memory credits = new uint256[](3);
         (credits[0], credits[1], credits[2]) = (5e18, 0, 7e18);
         TANIssuanceHistory.IssuanceReward[] memory rewards = _rewards(accounts, credits);
         deal(address(tel), address(history), 12e18);
 
+        vm.roll(atBlock + 1);
+        vm.prank(tanSafe);
+        vm.expectRevert(TANIssuanceHistory.BackfillNotSealed.selector);
+        history.increaseClaimableByBatch(rewards, atBlock + 1);
+        assertFalse(history.backfillSealed());
+
+        vm.prank(tanSafe);
+        history.sealBackfill();
+
+        // a credit keyed at the backfill block would hide the seed, so it is refused against the live plugin too
         vm.prank(tanSafe);
         vm.expectRevert(abi.encodeWithSelector(TANIssuanceHistory.InvalidBlock.selector, atBlock));
         history.increaseClaimableByBatch(rewards, atBlock);
 
-        vm.roll(atBlock + 1);
         vm.prank(tanSafe);
         history.increaseClaimableByBatch(rewards, atBlock + 1);
 

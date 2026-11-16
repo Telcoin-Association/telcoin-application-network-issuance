@@ -152,10 +152,15 @@ contract TANIssuanceSafeOps is SafeScriptBase {
     /// Several chunks may carry the same `endBlock`, which is how one period is split across
     /// transactions.
     ///
+    /// The history refuses every crediting settlement until its backfill is sealed, so this refuses to
+    /// propose one before then. A payout queued at a Safe nonce among backfill chunks would otherwise
+    /// only surface as a failed execution.
+    ///
     /// @param chunkFile Path under `backend/temp`, e.g. `safe_param_period_43_tan_chunk_0.json`
     /// @param endBlock Last block of the period being settled
     function settleChunk(string memory chunkFile, uint256 endBlock) public {
         _requireSafeOwnsHistory();
+        require(history.backfillSealed(), "backfill is not sealed; land, verify, and seal it before any payout");
         // funding is a token transfer, which has no meaning for a history paying native TEL
         require(!history.telIsNative(), "native reward rail is not supported by this script");
         require(endBlock >= history.lastSettlementBlock(), "endBlock precedes lastSettlementBlock");

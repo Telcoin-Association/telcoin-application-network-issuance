@@ -271,17 +271,19 @@ export async function validateStartAndEndBlocks(
       process.exit(1);
     }
 
-    // a chain with a predecessor must carry its history over before any period runs, or every
-    // carried-over wallet's cap reads as its full stake
-    if (chainsWithPredecessor.includes(chainId)) {
-      const sealed = await isBackfillSealed(chainId);
-      if (!sealed) {
-        console.error(
-          `${networkConfig.network} TANIssuanceHistory has not sealed its backfill. ` +
-            `Backfill, verify, and seal before running a period. See docs/TAN_V3_CUTOVER.md.`,
-        );
-        process.exit(1);
-      }
+    // The history refuses to credit anyone until its backfill is sealed, so a period run against an
+    // unsealed history produces a distribution that cannot settle. A chain with a predecessor must
+    // also carry its history over first, or every carried-over wallet's cap reads as its full stake.
+    const sealed = await isBackfillSealed(chainId);
+    if (!sealed) {
+      console.error(
+        chainsWithPredecessor.includes(chainId)
+          ? `${networkConfig.network} TANIssuanceHistory has not sealed its backfill. ` +
+              `Backfill, verify, and seal before running a period. See docs/TAN_V3_CUTOVER.md.`
+          : `${networkConfig.network} TANIssuanceHistory has not sealed its backfill. ` +
+              `It has no predecessor to carry over, so seal it before running a period.`,
+      );
+      process.exit(1);
     }
 
     // endBlock must be deeper than reorgSafeDepth
