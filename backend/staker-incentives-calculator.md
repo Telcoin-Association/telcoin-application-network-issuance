@@ -65,14 +65,14 @@ For each validated user fee transfer, the `fetchUserFeeTransfers()` function als
 ### 3. **StakerIncentivesCalculator::fetchUserFeeTransfers()**
 
 - Identify multichain user fees over the period,
-- User fees are defined as TEL transfer events to the AmirX contract as a part of its interaction with a DeFi aggregator such as 0x or 1inch.
+- User fees are defined as transfer events of any `config.feeTokens` TEL token (legacy TEL and TelcoinV3 on Polygon) to the AmirX contract as a part of its interaction with a DeFi aggregator such as 0x or 1inch, plus the period's valued non-TEL fees from `rewards/non_tel_fee_valuations_period_<n>.json`, which enter as TEL transfers on the same transactions.
 - Ensure all user fee txs calldata begin with AmirX's `AmirX::defiSwap()` function selector, because that is its flow for interaction with DeFI aggregators
 - Ensure all user fee txs were initiated by executors so nobody can falsify user fees
 
 ### 4. **StakerIncentivesCalculator::fetchOnchainData()**
 
 - Filter the fetched user fee transfers to include only those involving an eligible user fee for `Stakers` and `Referrers`.
-- This necessitates identifying the time weighted average stake amount for each transfer's `User (Wallet)` and `Referrer` parameters over the period (located in previously appended tx calldata). It is achieved first by examining `IPlugin::StakeChanged` events and falling back to a direct contract read of `StakingModule::stakedByAt(user, endBlock)` if no events were found.
+- This necessitates identifying the time weighted average stake amount for each transfer's `User (Wallet)` and `Referrer` parameters over the period (located in previously appended tx calldata). Stake is summed over every staking module listed for the chain in `backend/data/stakingModules.ts`, in one pass per chain. For the V3 `StakingModule` it is the account's sTEL balance, rebuilt from the token's `Transfer` events since deployment, so delegating votes does not move it. For the V2 `StakingModule` it is `stakedByAt(user, startBlock)` moved by each `StakeChanged` event in the period. Both are applied in `(blockNumber, logIndex)` order and scaled into reward-token units.
 - For users and referrers who are staked, it is also necessary to fetch the users' and referrers' cumulative rewards, performed within `processUserFeeSwaps()` and `processAddress()`
 - Returns an array comprising all eligible trades by TEL stakers & referrers as well as a map containing all eligible users for the period and their multichain reward datas (stake and cumulative rewards)
 
@@ -107,6 +107,7 @@ For each validated user fee transfer, the `fetchUserFeeTransfers()` function als
 
 - `0x0082CaF47363bD42917947d81f4d4E0395257267`
 - `0xA64B745351EC40bdb3147FF99db2ae21cf93E6E3`
+- `0x7FbFe2FC3c77bcCAA37fbC00EBAB2fb059Ab9bc2`
 
 #### **AmirX**
 
@@ -114,13 +115,17 @@ For each validated user fee transfer, the `fetchUserFeeTransfers()` function als
 
 #### **Staking Contract**
 
-- Locks staked TEL for all `Stakers` and `Referrers`:
+- V3 `StakingModule` proxy, which is itself the sTEL ERC20 whose balances are each account's stake:
+  - `0x573105BE2148B8621F202a6d510016a2Aa825731`
+- V2 `StakingModule`, whose stake counts alongside sTEL until every staker has migrated:
   - `0x92e43Aec69207755CB1E6A8Dc589aAE630476330`
 
 #### **Staking Plugins**
 
-- `0xCAa823Fd48bec0134c8285Fd3C34F9D95CF3280f`
+- V3 `SimplePlugin_TAN`, paying rewards in TelcoinV3: `0x57318C8dac7283D7e7F4294152e13d30C631Def1`
+- Predecessor V2 plugin: `0xCAa823Fd48bec0134c8285Fd3C34F9D95CF3280f`
 
 #### **TANIssuanceHistory**
 
-- `0xE533911F00f1C3B58BB8D821131C9B6E2452Fc27`
+- V3: recorded in `deployments/polygon.json` once deployed
+- Predecessor V2, the backfill source: `0xE533911F00f1C3B58BB8D821131C9B6E2452Fc27`
