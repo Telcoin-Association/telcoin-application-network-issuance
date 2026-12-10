@@ -9,16 +9,16 @@
   },
   "method": "Each fee is valued at the block before its swap as the TEL a buyback would have bought at spot, before slippage and pool fees. USDC is converted through the Uniswap V4 USDC/eUSD and eUSD/TEL pools that the TelcoinSwapX buyback routes through. Other tokens are first converted to USDC through Chainlink USD feeds, or, for a token with no feed, through its deepest Uniswap V3 or V2-style pool against a quote token that has one. Every price read is listed in the valuation's sources. Amounts are base units; telValue is in the reward token.",
   "totals": {
-    "swaps": 102,
-    "deposits": 102,
-    "usdcValue": "243839462",
-    "telValue": "175120499130949669549209",
+    "swaps": 106,
+    "deposits": 106,
+    "usdcValue": "243910743",
+    "telValue": "175168341731506173743912",
     "byToken": {
       "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
         "symbol": "USDC",
-        "deposits": 82,
-        "amount": "197440291",
-        "telValue": "142415965296424579395885"
+        "deposits": 86,
+        "amount": "197511572",
+        "telValue": "142463807896981083590588"
       },
       "0x0000000000000000000000000000000000001010": {
         "symbol": "POL",
@@ -451,6 +451,86 @@
       "sources": [
         "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231022745255350295587157566",
         "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0x8706c472b209516b9ace4b56bcf96578f3fcea9fa3879202a60cee947fea5916",
+      "blockNumber": "96390414",
+      "pricedAtBlock": "96390413",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1095692A6237d83C6a72F3F5eFEdb9A670C49223",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "42091",
+      "usdcValue": "42091",
+      "telValue": "28264061713663305376",
+      "telPerWholeUsdc": "671.498935",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231006568755432857169957964",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0xcb7ed54fea35d76715ac711ed842d02ca9c50027a15aabf0a3387e7c409717d1",
+      "blockNumber": "96390424",
+      "pricedAtBlock": "96390423",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1095692A6237d83C6a72F3F5eFEdb9A670C49223",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "14239",
+      "usdcValue": "14239",
+      "telValue": "9561473349192269256",
+      "telPerWholeUsdc": "671.498935",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231006568755432857169957964",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0xbb6eaee7a983e9e39287e4d60e17d64280f0a5c282a738924fcdaf291b417238",
+      "blockNumber": "96390479",
+      "pricedAtBlock": "96390478",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1cA8dd7e4B0F8162ff899162cD3B1025f02C177b",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "5000",
+      "usdcValue": "5000",
+      "telValue": "3357494679820306642",
+      "telPerWholeUsdc": "671.498935",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231006568755432857169957964",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2053136565923771258973281323881321767"
+      ]
+    },
+    {
+      "txHash": "0xd979c330865008a7b1040f97227aa969bb5a563d1f13526f0b2f66e867ce77da",
+      "blockNumber": "96390559",
+      "pricedAtBlock": "96390558",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1095692A6237d83C6a72F3F5eFEdb9A670C49223",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "9951",
+      "usdcValue": "9951",
+      "telValue": "6659570813828313429",
+      "telPerWholeUsdc": "669.236339",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79231026616087082706492078147",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=2049675173318441683126607329050031524"
       ]
     },
     {

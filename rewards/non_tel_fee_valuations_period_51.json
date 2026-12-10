@@ -9,16 +9,16 @@
   },
   "method": "Each fee is valued at the block before its swap as the TEL a buyback would have bought at spot, before slippage and pool fees. USDC is converted through the Uniswap V4 USDC/eUSD and eUSD/TEL pools that the TelcoinSwapX buyback routes through. Other tokens are first converted to USDC through Chainlink USD feeds, or, for a token with no feed, through its deepest Uniswap V3 or V2-style pool against a quote token that has one. Every price read is listed in the valuation's sources. Amounts are base units; telValue is in the reward token.",
   "totals": {
-    "swaps": 205,
-    "deposits": 205,
-    "usdcValue": "891827963",
-    "telValue": "457499042693441826238537",
+    "swaps": 206,
+    "deposits": 206,
+    "usdcValue": "891852921",
+    "telValue": "457509750933784432935983",
     "byToken": {
       "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
         "symbol": "USDC",
-        "deposits": 148,
-        "amount": "756514484",
-        "telValue": "390959529989704787145762"
+        "deposits": 149,
+        "amount": "756539442",
+        "telValue": "390970238230047393843208"
       },
       "0x0000000000000000000000000000000000001010": {
         "symbol": "POL",
@@ -4229,6 +4229,26 @@
       "sources": [
         "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79232114321255673388100312799",
         "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=1646209430597310554054413403857422453"
+      ]
+    },
+    {
+      "txHash": "0x96808029a3a41acc56e268d6d5f2949385c1d9ca62f749d4ec48743ad164f365",
+      "blockNumber": "94673823",
+      "pricedAtBlock": "94673822",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0x9Af4f29845A4a19271ea9359f7C3EAdd39f750fF",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x1095692A6237d83C6a72F3F5eFEdb9A670C49223",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "24958",
+      "usdcValue": "24958",
+      "telValue": "10708240342606697446",
+      "telPerWholeUsdc": "429.050418",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79232078848690551865087897808",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=1641176220725859994736771192682384297"
       ]
     },
     {

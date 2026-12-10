@@ -107,6 +107,7 @@ For each validated user fee transfer, the `fetchUserFeeTransfers()` function als
 
 - `0x0082CaF47363bD42917947d81f4d4E0395257267`
 - `0xA64B745351EC40bdb3147FF99db2ae21cf93E6E3`
+- `0x7FbFe2FC3c77bcCAA37fbC00EBAB2fb059Ab9bc2`
 
 #### **AmirX**
 

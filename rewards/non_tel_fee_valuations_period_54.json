@@ -9,22 +9,28 @@
   },
   "method": "Each fee is valued at the block before its swap as the TEL a buyback would have bought at spot, before slippage and pool fees. USDC is converted through the Uniswap V4 USDC/eUSD and eUSD/TEL pools that the TelcoinSwapX buyback routes through. Other tokens are first converted to USDC through Chainlink USD feeds, or, for a token with no feed, through its deepest Uniswap V3 or V2-style pool against a quote token that has one. Every price read is listed in the valuation's sources. Amounts are base units; telValue is in the reward token.",
   "totals": {
-    "swaps": 154,
-    "deposits": 154,
-    "usdcValue": "338278516",
-    "telValue": "207255477987483497559576",
+    "swaps": 156,
+    "deposits": 156,
+    "usdcValue": "338298856",
+    "telValue": "207266881783892721893995",
     "byToken": {
       "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
         "symbol": "USDC",
-        "deposits": 132,
-        "amount": "323882353",
-        "telValue": "198459782323675112473064"
+        "deposits": 133,
+        "amount": "323894969",
+        "telValue": "198466870856713218010058"
       },
       "0x0000000000000000000000000000000000001010": {
         "symbol": "POL",
         "deposits": 17,
         "amount": "94117359198293247686",
         "telValue": "5571168579290096227148"
+      },
+      "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619": {
+        "symbol": "WETH",
+        "deposits": 1,
+        "amount": "3147000512569",
+        "telValue": "4315263371118797425"
       },
       "0xc2132D05D31c914a87C6611C10748AEb04B58e8F": {
         "symbol": "USDT0",
@@ -1045,6 +1051,48 @@
       "sources": [
         "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228176838622681133708628367",
         "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=1879236503924215441451899108855375599"
+      ]
+    },
+    {
+      "txHash": "0xb9cddd07ab28cd5cd45594f27da7c0ee966fb9c8c0517b8be2beca811d29bfb5",
+      "blockNumber": "95591689",
+      "pricedAtBlock": "95591688",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x03f115b015B210F812829EA076A7643AC80c2C97",
+      "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "symbol": "USDC",
+      "decimals": 6,
+      "amount": "12616",
+      "usdcValue": "12616",
+      "telValue": "7088533038105536994",
+      "telPerWholeUsdc": "561.868503",
+      "sources": [
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228174166755506435587416010",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=1878006068893010431898559730294656397"
+      ]
+    },
+    {
+      "txHash": "0x684210c41f8c80f5ef41970ad2b7368803593aa26d1d11bc9181e381402277d0",
+      "blockNumber": "95592076",
+      "pricedAtBlock": "95592075",
+      "amirX": "0x4eB4A35257458C1a87A4124CE02B3329Ed6b8D5a",
+      "wallet": "0xbcB51558cF03209d9d3864e86e6eb8A758f0BB70",
+      "referrer": "0x0000000000000000000000000000000000000000",
+      "payer": "0x03f115b015B210F812829EA076A7643AC80c2C97",
+      "token": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+      "symbol": "WETH",
+      "decimals": 18,
+      "amount": "3147000512569",
+      "usdcValue": "7724",
+      "telValue": "4315263371118797425",
+      "telPerWholeUsdc": "558.672415",
+      "sources": [
+        "chainlink 0xF9680D99D6C9589e2a93a78A04A279e509205945 answer=245406958732 decimals=8 updatedAt=1792093424",
+        "chainlink 0xfE4A8cc5b5B2366C1B58Bea3858e81843581b2F7 answer=99984714 decimals=8 updatedAt=1792093435",
+        "uniswap-v4 USDC/eUSD 0xc618f0252d0919520a9a0f0087b2886e10eb70cd271b51b3ed529790cb473e52 sqrtPriceX96=79228063877809909551953989683",
+        "uniswap-v4 eUSD/TEL 0x1266df876a41a4f4250dbfa9887e70f20a40a3ccd802c8d75b51b7fd4eb36982 sqrtPriceX96=1872654494858633986845320947067941498"
       ]
     },
     {

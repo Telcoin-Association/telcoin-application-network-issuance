@@ -104,7 +104,7 @@ in.
 
 A fee counts by the TEL it delivers. From block 94,383,531 to block 97,090,566 the app sent swaps
 with no fee token for AmirX to buy back, so a fee paid in USDC, POL, USDT0 or any other token stayed
-in that token and delivered no TEL: 1,101 of the 1,897 fee-paying swaps in periods 51 to 57. We
+in that token and delivered no TEL: 1,112 of the 1,913 fee-paying swaps in periods 51 to 57. We
 count them at what the buyback would have bought:
 
 ```
