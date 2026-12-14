@@ -1,0 +1,681 @@
+{
+  "blockRanges": [
+    {
+      "network": "polygon",
+      "startBlock": "97503263",
+      "endBlock": "97906462"
+    }
+  ],
+  "stakerIncentives": [
+    {
+      "address": "0xA2cfCc9E68d9138ED4eacF9b7E2141D9B41C6eCF",
+      "reward": "35481567806327403032",
+      "metadata": {
+        "uncappedAmount": "591810216683526317747",
+        "stakeCapAmount": "1998271188315057084778397",
+        "fees": "35481567806327403032",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x48f5880a56dC2b8e123aB8CddD58521631332e36",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "591810216683526317747",
+        "stakeCapAmount": "9995073800000000000000000",
+        "fees": "0",
+        "refereeFees": "35481567806327403032"
+      }
+    },
+    {
+      "address": "0x7011467e458B4cEEED928bac3E178Ce7EB892F2d",
+      "reward": "113689866286716477991",
+      "metadata": {
+        "uncappedAmount": "1896275406124086593618",
+        "stakeCapAmount": "9702250740968837066598928",
+        "fees": "113689866286716477991",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x0603709F92A47D5367Cc93f5b587A29fA286ADbB",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "1896275406124086593618",
+        "stakeCapAmount": "2499545610000000000000000",
+        "fees": "0",
+        "refereeFees": "113689866286716477991"
+      }
+    },
+    {
+      "address": "0x47502539673c93B2ACDC9059B36360f76D3548BB",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "117377948571476220744447",
+        "stakeCapAmount": "1728575270000000000000000",
+        "fees": "0",
+        "refereeFees": "7037312847597507040261"
+      }
+    },
+    {
+      "address": "0x7aa90dE22D64831e54DA455A90621560f1bC97a2",
+      "reward": "167182848170200039345",
+      "metadata": {
+        "uncappedAmount": "2788504672099950829435",
+        "stakeCapAmount": "9111267997887072930357",
+        "fees": "167182848170200039345",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x2373654B6a1564c5BdA4D28dDeF1827D66d7EA2b",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "2788504672099950829435",
+        "stakeCapAmount": "0",
+        "fees": "0",
+        "refereeFees": "167182848170200039345"
+      }
+    },
+    {
+      "address": "0xB51e05e0F9b9a22D714fC181aBA3a43d79d728bB",
+      "reward": "32392046203042718532",
+      "metadata": {
+        "uncappedAmount": "540278941079569335355",
+        "stakeCapAmount": "22058219299326504581072871",
+        "fees": "32392046203042718532",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x033047D46C9dD342b21274a0f328DD04c3ABa9b7",
+      "reward": "5377967905390043130465",
+      "metadata": {
+        "uncappedAmount": "97750514437084199922283",
+        "stakeCapAmount": "14171998236639706700513915",
+        "fees": "5377967905390043130465",
+        "refereeFees": "482595850232822311039"
+      }
+    },
+    {
+      "address": "0xe5C5B9C648a3e66A2A7b8a3f2dA48e76e8309A2C",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "24072474034776570397826",
+        "stakeCapAmount": "701249780000000000000000",
+        "fees": "0",
+        "refereeFees": "1443248351671716417623"
+      }
+    },
+    {
+      "address": "0xe05DDFB83A8b66Df42f06BfB5517Fb5d6857a8ce",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "59193569655721900264081",
+        "stakeCapAmount": "0",
+        "fees": "0",
+        "refereeFees": "3548909086443158112706"
+      }
+    },
+    {
+      "address": "0x6b6F403eDc3B0cA5B1D064B47D008323a5bAe4B7",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "1423630690157199349547",
+        "stakeCapAmount": "4710703467465517583223735",
+        "fees": "0",
+        "refereeFees": "85352782767170874945"
+      }
+    },
+    {
+      "address": "0x9c6E23aC65D33b747B8c56C04db77d836c41Faf5",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "77273708580304990620051",
+        "stakeCapAmount": "958361970000000000000000",
+        "fees": "0",
+        "refereeFees": "4632891175828860854592"
+      }
+    },
+    {
+      "address": "0x98777901068d626E5c074C5D92d23d8968742574",
+      "reward": "266729407033408109077",
+      "metadata": {
+        "uncappedAmount": "4448878613085408634284",
+        "stakeCapAmount": "242399360652276015258026",
+        "fees": "266729407033408109077",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x1f21AdB9fe6A088B4F5411eEd543BEA954A15F56",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "4448878613085408634284",
+        "stakeCapAmount": "3183842760000000000000000",
+        "fees": "0",
+        "refereeFees": "266729407033408109077"
+      }
+    },
+    {
+      "address": "0xcAD1ddf3ceFB47927CE9FdCE5194f6Ce79674996",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "38756416356518684721539",
+        "stakeCapAmount": "0",
+        "fees": "2323613848017491696824",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xd19d505d3618A142E85bd1A2A8C0878cD2b1089d",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "336354479095846404577532",
+        "stakeCapAmount": "28200910000000000000000",
+        "fees": "0",
+        "refereeFees": "20165897648541581596293"
+      }
+    },
+    {
+      "address": "0xDe113Cfea35386619bB00AD4B84130b22222c742",
+      "reward": "5177651677803222462842",
+      "metadata": {
+        "uncappedAmount": "86359970846781870099848",
+        "stakeCapAmount": "12163636384859111807634933",
+        "fees": "5177651677803222462842",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xc01bdF2F593bbbFe1e15540c818c57f919466D7B",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "86359970846781870099848",
+        "stakeCapAmount": "4973297410000000000000000",
+        "fees": "0",
+        "refereeFees": "5177651677803222462842"
+      }
+    },
+    {
+      "address": "0x77940861e000BfC8A8f67440ad21656B9e7dbA04",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "11086433958013222752937",
+        "stakeCapAmount": "0",
+        "fees": "0",
+        "refereeFees": "664679397419004661529"
+      }
+    },
+    {
+      "address": "0x5390651dd0824159FE0e82554feC7b283bCa3745",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "13113814658297827484992",
+        "stakeCapAmount": "227782330000000000000000",
+        "fees": "0",
+        "refereeFees": "786229589961312821611"
+      }
+    },
+    {
+      "address": "0x55090ba07D7cfd36eD653Eb8f0f6bde8724ed876",
+      "reward": "2250000000000000000000",
+      "metadata": {
+        "uncappedAmount": "37528583708763730011560",
+        "stakeCapAmount": "11073150000000000000000",
+        "fees": "2250000000000000000000",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xfC433E52b109b00c9e9f9532Da4a1B94a873A3a8",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "89701119431322210445308",
+        "stakeCapAmount": "6122544523249291735980592",
+        "fees": "0",
+        "refereeFees": "5377967905390043130465"
+      }
+    },
+    {
+      "address": "0x3ce8daA3F14F9ED56F0dbfe04daf6A6EE5aA7187",
+      "reward": "9500000000000000000000",
+      "metadata": {
+        "uncappedAmount": "158454020103669082271034",
+        "stakeCapAmount": "27298079201041325747335683",
+        "fees": "9500000000000000000000",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xEA67438f0857e93968F50aE87db18720b9E457Ef",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "158454020103669082271034",
+        "stakeCapAmount": "1714393060000000000000000",
+        "fees": "0",
+        "refereeFees": "9500000000000000000000"
+      }
+    },
+    {
+      "address": "0x8a2780cB77Ab1d5eE17bFc3319d71490cF34C627",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "28543253727464896596380",
+        "stakeCapAmount": "232650700000000000000000",
+        "fees": "0",
+        "refereeFees": "1711290822621657491464"
+      }
+    },
+    {
+      "address": "0xd2938A7fCa560A5b6630aaf12d817E5f146cddA4",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "23852018076425278309515",
+        "stakeCapAmount": "3376518780000000000000000",
+        "fees": "0",
+        "refereeFees": "1430031068809678261352"
+      }
+    },
+    {
+      "address": "0x153Cc8266da72F3Cd1dD60aeAc6A8061640616a6",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "88725907775509208082113",
+        "stakeCapAmount": "6373256861290435099402630",
+        "fees": "0",
+        "refereeFees": "5319499772336920308118"
+      }
+    },
+    {
+      "address": "0x9342fD3f10101019Cf9e6774640957fa1d7A78B2",
+      "reward": "712576086074851817282",
+      "metadata": {
+        "uncappedAmount": "11885320575610357920453",
+        "stakeCapAmount": "29919311816966471787940645",
+        "fees": "712576086074851817282",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x94B72396b6B40e19C2a04c28c8aE93dE08b12733",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "45403178687943259512852",
+        "stakeCapAmount": "606510000000000000000",
+        "fees": "0",
+        "refereeFees": "2722115836841890882486"
+      }
+    },
+    {
+      "address": "0xEE73d059f6CcB76F1B08AC634e2b42b25e8C8b11",
+      "reward": "7185144050674029121589",
+      "metadata": {
+        "uncappedAmount": "119843679984553780382253",
+        "stakeCapAmount": "143593334514857982448943",
+        "fees": "7185144050674029121589",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x1621997C2399177d44673F428Ac8F38d747E17b4",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "119843679984553780382253",
+        "stakeCapAmount": "247511890000000000000000",
+        "fees": "0",
+        "refereeFees": "7185144050674029121589"
+      }
+    },
+    {
+      "address": "0xc45baFB9E7C0e99dE9eD0383470254056a0AE21e",
+      "reward": "644724504085012807495",
+      "metadata": {
+        "uncappedAmount": "10753598898064705132127",
+        "stakeCapAmount": "597452436124910790637268",
+        "fees": "644724504085012807495",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x26763e975D773f46E8bA6AF80C09D9C90A07E14D",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "10753598898064705132127",
+        "stakeCapAmount": "4965559605958765634761732",
+        "fees": "0",
+        "refereeFees": "644724504085012807495"
+      }
+    },
+    {
+      "address": "0x27dF802924227b28Ad0Bec076Bd7f1D223441bF5",
+      "reward": "358274870343774735643",
+      "metadata": {
+        "uncappedAmount": "5975799316641254299619",
+        "stakeCapAmount": "6435533705165132476759969",
+        "fees": "358274870343774735643",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x11C3498d0D70BBfCdAa8dA275d7dDEb7BF977137",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "5975799316641254299619",
+        "stakeCapAmount": "1362725240000000000000000",
+        "fees": "0",
+        "refereeFees": "358274870343774735643"
+      }
+    },
+    {
+      "address": "0x436aCB00107faBb69b486e2C7F4654bB37b02c41",
+      "reward": "450203804029779592507",
+      "metadata": {
+        "uncappedAmount": "7509116064682420141620",
+        "stakeCapAmount": "28078289524548165072741321",
+        "fees": "450203804029779592507",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xE5C4701D49AF62E8A92739d5CCc6453D864A79B6",
+      "reward": "12462765993881216077988",
+      "metadata": {
+        "uncappedAmount": "207871091930713431914752",
+        "stakeCapAmount": "15989310625466280964634397",
+        "fees": "12462765993881216077988",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xa9d05788ed070B6a304C89b6eFf0a00361ABc2df",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "207871091930713431914752",
+        "stakeCapAmount": "107242760000000000000000",
+        "fees": "0",
+        "refereeFees": "12462765993881216077988"
+      }
+    },
+    {
+      "address": "0x746F83FF7eAdA9d0fB03DbAbcAF2600ee513DCDB",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "6192478319052933611973",
+        "stakeCapAmount": "4849220110000000000000000",
+        "fees": "0",
+        "refereeFees": "371265708452925927911"
+      }
+    },
+    {
+      "address": "0xb76c661bad5bbc54F1D4a7BF7663211aa34455D8",
+      "reward": "2178786219373952789244",
+      "metadata": {
+        "uncappedAmount": "36340782674344996902441",
+        "stakeCapAmount": "19932314717294527950403466",
+        "fees": "2178786219373952789244",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x18fc6c299B7aA35C8f59537b4b67c23D93E782ea",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "284120825432083772093671",
+        "stakeCapAmount": "28714056480001000000000000",
+        "fees": "0",
+        "refereeFees": "17034265459714238663810"
+      }
+    },
+    {
+      "address": "0xC11519b13b1F70d0Ac7742BC60EFBa16c54b29f8",
+      "reward": "585084986601064082469",
+      "metadata": {
+        "uncappedAmount": "9758849287288417237507",
+        "stakeCapAmount": "16471818110000000000000000",
+        "fees": "585084986601064082469",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x79622cD63ff61A74613fAFB805B7f32D3cf78A95",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "179210821149934274736569",
+        "stakeCapAmount": "568711420000000000000000",
+        "fees": "0",
+        "refereeFees": "10744459495634805318203"
+      }
+    },
+    {
+      "address": "0x4FDC77D8fFDD4F8a3CbFc3De2886DfEE1FD5112f",
+      "reward": "450000000000000000000",
+      "metadata": {
+        "uncappedAmount": "7505716741752746002312",
+        "stakeCapAmount": "1927544140104591535534357",
+        "fees": "450000000000000000000",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x1A24A8CDa46ACac40606af1D233dAfF9AEe66e2f",
+      "reward": "3500000000000000000000",
+      "metadata": {
+        "uncappedAmount": "58377796880299135573538",
+        "stakeCapAmount": "927648720000000000000000",
+        "fees": "3500000000000000000000",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xA271d7ad0ce0b28cdc464dfD5F3A66B4d55B5Acc",
+      "reward": "178468381998427719055",
+      "metadata": {
+        "uncappedAmount": "2976740272531385172617",
+        "stakeCapAmount": "88974350354680407647861",
+        "fees": "178468381998427719055",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xE3c3CD768EF78506A37144Ce83b1f34af56A89D5",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "2976740272531385172617",
+        "stakeCapAmount": "95693970000000000000000",
+        "fees": "0",
+        "refereeFees": "178468381998427719055"
+      }
+    },
+    {
+      "address": "0xbc033B95321dBe1183817F73012Ff4c0091E125d",
+      "reward": "178162888752207660281",
+      "metadata": {
+        "uncappedAmount": "2971644837481060086107",
+        "stakeCapAmount": "4457570667460701917557",
+        "fees": "178162888752207660281",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xF1D275F804a6b3d3f75B7C08150178836E56dE8B",
+      "reward": "355073222558203745949",
+      "metadata": {
+        "uncappedAmount": "5922397846896019225926",
+        "stakeCapAmount": "7170495423933123585687359",
+        "fees": "355073222558203745949",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xBb3123adaa39aA9b0Bf8c0374eab50353F479c97",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "5922397846896019225926",
+        "stakeCapAmount": "715757070000000000000000",
+        "fees": "0",
+        "refereeFees": "355073222558203745949"
+      }
+    },
+    {
+      "address": "0x212A3caD6d1572C706959d2aeF63071e61914bf2",
+      "reward": "2304741219035237172637",
+      "metadata": {
+        "uncappedAmount": "38441632784712027232355",
+        "stakeCapAmount": "14116627719051617114075058",
+        "fees": "2304741219035237172637",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xF1ea664AbbA3452bc6cA6B289a6059613855805B",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "38441632784712027232355",
+        "stakeCapAmount": "5718394100000000000000000",
+        "fees": "0",
+        "refereeFees": "2304741219035237172637"
+      }
+    },
+    {
+      "address": "0x0657D7B39990B379e9b2dF96e121E7cA84896d57",
+      "reward": "107179923672335772623",
+      "metadata": {
+        "uncappedAmount": "1787693661082737924937",
+        "stakeCapAmount": "1000000000000000000000",
+        "fees": "107179923672335772623",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x3E3309ab5312f6875b6e9bE672b9A43EFb70D760",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "83396852923539697008765",
+        "stakeCapAmount": "173473593476000000000000",
+        "fees": "0",
+        "refereeFees": "5000000014233035607128"
+      }
+    },
+    {
+      "address": "0x51736C7E9588A135E2b3BaC0338F3c4a0253b6e9",
+      "reward": "249378561167137156411",
+      "metadata": {
+        "uncappedAmount": "4159477425747539041995",
+        "stakeCapAmount": "994059725864587397726673",
+        "fees": "249378561167137156411",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x82983a034CD8811b62fbdEcDEb300b46947fCC45",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "5606771320691290584347",
+        "stakeCapAmount": "195720294439495137636750",
+        "fees": "0",
+        "refereeFees": "336150054834322870832"
+      }
+    },
+    {
+      "address": "0x5Fc4faF3934548c57d66f1179C2991cEd028E61F",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "1400648527723430254624",
+        "stakeCapAmount": "864673020000000000000000",
+        "fees": "0",
+        "refereeFees": "83974903285299964378"
+      }
+    },
+    {
+      "address": "0x9C0557216e919eDaCCc56037c66A5fAC1D41D82a",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "811784300122125002016",
+        "stakeCapAmount": "121299860000000000000000",
+        "fees": "0",
+        "refereeFees": "48669960194854112326"
+      }
+    },
+    {
+      "address": "0x5f4bc6Cc7b77074B973A08E7560D23fb8366c910",
+      "reward": "150980900231758809299",
+      "metadata": {
+        "uncappedAmount": "2518266379009806986454",
+        "stakeCapAmount": "67373824382736564326796",
+        "fees": "150980900231758809299",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x73A4386890268E835d8d01598D06A44d47A489d8",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "2518266379009806986454",
+        "stakeCapAmount": "3755636240000000000000000",
+        "fees": "0",
+        "refereeFees": "150980900231758809299"
+      }
+    },
+    {
+      "address": "0x1761197C8192f054926eaAc66343AF27290DD2Bf",
+      "reward": "64239950570042658859",
+      "metadata": {
+        "uncappedAmount": "1071481938850973430361",
+        "stakeCapAmount": "1847179546576256389524",
+        "fees": "64239950570042658859",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0x2147ae894133c6ed19563960b626a661E961cbC8",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "9888957266702885738058",
+        "stakeCapAmount": "24305220000000000000000",
+        "fees": "0",
+        "refereeFees": "592885519548279789987"
+      }
+    },
+    {
+      "address": "0x231E89f21Da8d752262D42ad835B30D0Ee0aF8c5",
+      "reward": "0",
+      "metadata": {
+        "uncappedAmount": "1290423207322116640216",
+        "stakeCapAmount": "5066873611951678903932317",
+        "fees": "0",
+        "refereeFees": "77366421259237236086"
+      }
+    },
+    {
+      "address": "0xf6FE07aC323c53d2445C06566F040056a31B0612",
+      "reward": "4873257610362499829074",
+      "metadata": {
+        "uncappedAmount": "81282869406603989400284",
+        "stakeCapAmount": "1793095920708298828836047",
+        "fees": "4873257610362499829074",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xF68784ce085df3b5d3493A29F3Be8Bc971c3C87A",
+      "reward": "4500000000000000000",
+      "metadata": {
+        "uncappedAmount": "75057167417527460023",
+        "stakeCapAmount": "19700176103139862100119729",
+        "fees": "4500000000000000000",
+        "refereeFees": "0"
+      }
+    },
+    {
+      "address": "0xe6eaa2b28ce4b4064E37eF290E82de53Fd81C211",
+      "reward": "1325000000000000000000",
+      "metadata": {
+        "uncappedAmount": "22100165961827529895696",
+        "stakeCapAmount": "3997018866614252515507230",
+        "fees": "1325000000000000000000",
+        "refereeFees": "0"
+      }
+    }
+  ]
+}
